@@ -518,6 +518,16 @@
                         "null"
                     ]
                 },
+                "geographic_locations": {
+                    "description": "Broad geographic discovery categories. For datasets these describe coverage; retain the original coverage description in spatial_coverage. This enum is distinct from the biolink:GeographicLocation-aligned GeographicLocation class.",
+                    "items": {
+                        "$ref": "#/$defs/GeographicLocationEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "id": {
                     "description": "Stable URI or CURIE identifying this entity.",
                     "type": "string"
@@ -1132,6 +1142,16 @@
                     "description": "Name or description and optional identifier for funding sources. Use reference_id for a URI/CURIE; names and descriptions remain literal text.",
                     "items": {
                         "$ref": "#/$defs/FundingReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "geographic_locations": {
+                    "description": "Broad geographic discovery categories. For datasets these describe coverage; retain the original coverage description in spatial_coverage. This enum is distinct from the biolink:GeographicLocation-aligned GeographicLocation class.",
+                    "items": {
+                        "$ref": "#/$defs/GeographicLocationEnum"
                     },
                     "type": [
                         "array",
@@ -2063,7 +2083,7 @@
                     ]
                 },
                 "geographic_locations": {
-                    "description": "Broad geographic locations (continents, global, or country-level).",
+                    "description": "Broad geographic discovery categories. For datasets these describe coverage; retain the original coverage description in spatial_coverage. This enum is distinct from the biolink:GeographicLocation-aligned GeographicLocation class.",
                     "items": {
                         "$ref": "#/$defs/GeographicLocationEnum"
                     },
@@ -2333,6 +2353,16 @@
                     "description": "Name or description and optional identifier for funding sources. Use reference_id for a URI/CURIE; names and descriptions remain literal text.",
                     "items": {
                         "$ref": "#/$defs/FundingReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "geographic_locations": {
+                    "description": "Broad geographic discovery categories. For datasets these describe coverage; retain the original coverage description in spatial_coverage. This enum is distinct from the biolink:GeographicLocation-aligned GeographicLocation class.",
+                    "items": {
+                        "$ref": "#/$defs/GeographicLocationEnum"
                     },
                     "type": [
                         "array",
@@ -6550,7 +6580,7 @@
                     ]
                 },
                 "geographic_locations": {
-                    "description": "Broad geographic locations (continents, global, or country-level).",
+                    "description": "Broad geographic discovery categories. For datasets these describe coverage; retain the original coverage description in spatial_coverage. This enum is distinct from the biolink:GeographicLocation-aligned GeographicLocation class.",
                     "items": {
                         "$ref": "#/$defs/GeographicLocationEnum"
                     },
@@ -7026,7 +7056,7 @@
                     ]
                 },
                 "geographic_locations": {
-                    "description": "Broad geographic locations (continents, global, or country-level).",
+                    "description": "Broad geographic discovery categories. For datasets these describe coverage; retain the original coverage description in spatial_coverage. This enum is distinct from the biolink:GeographicLocation-aligned GeographicLocation class.",
                     "items": {
                         "$ref": "#/$defs/GeographicLocationEnum"
                     },
