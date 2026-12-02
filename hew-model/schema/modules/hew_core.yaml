@@ -142,6 +142,7 @@ classes:
     slots:
       - data_dictionary
       - spatial_coverage
+      - geographic_locations
       - temporal_coverage
       - spatial_extent
       - temporal_extent
@@ -631,7 +632,10 @@ slots:
   geographic_locations:
     multivalued: true
     range: GeographicLocationEnum
-    description: Broad geographic locations (continents, global, or country-level).
+    description: >-
+      Broad geographic discovery categories. For datasets these describe coverage;
+      retain the original coverage description in spatial_coverage. This enum is
+      distinct from the biolink:GeographicLocation-aligned GeographicLocation class.
   geographic_features:
     multivalued: true
     range: GeographicFeatureEnum

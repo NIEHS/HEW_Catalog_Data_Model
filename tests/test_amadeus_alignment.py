@@ -69,6 +69,7 @@ class TestAmadeusAlignment(unittest.TestCase):
             self.assertEqual(owners[("classes", name)], "hew_core.yaml")
         core = SchemaView(str(SCHEMA_DIR / "modules/hew_core.yaml"))
         self.assertIn("spatial_extent", core.class_slots("DatasetResource"))
+        self.assertIn("geographic_locations", core.class_slots("DatasetResource"))
         self.assertIn("temporal_extent", core.class_slots("Distribution"))
         self.assertNotIn("GeospatialResource", core.all_classes())
 

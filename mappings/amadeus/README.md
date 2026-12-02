@@ -34,6 +34,16 @@ geometry CRS overrides its parent extent CRS. GeoJSON is WGS84 longitude/latitud
 West greater than east denotes an antimeridian-crossing box; adapters must split
 or otherwise explicitly handle it when constructing a geometry.
 
+For Amadeus Product imports, copy spatial_extent_descriptor to HEW
+spatial_coverage. A separate curated, whole-descriptor mapping may populate the
+dataset's geographic_locations broad-region enum (for example, Contiguous United
+States to united_states and Global to global_or_unspecified_location). Do not
+classify ambiguous or unknown descriptions, infer a named region from a bounding
+box without spatial analysis, or manufacture aliases or exact mapping CURIEs.
+The enum is not the biolink:GeographicLocation-aligned GeographicLocation class.
+This derived import is not a reversible mapping and is not part of the existing
+HEW-to-Amadeus export specification.
+
 GridDefinition has a stable ID, native axis spacing, units, dimensions, outer
 corner origin, row direction, projection and optional vertical levels. HEW embeds
 definitions; export extracts one Amadeus entity per stable grid ID. Repeated IDs
