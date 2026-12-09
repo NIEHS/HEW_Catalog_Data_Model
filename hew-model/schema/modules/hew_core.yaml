@@ -192,6 +192,7 @@ classes:
       A named or coordinate-defined geographic location associated with a HEW resource, study,
       exposure, observation, project, or annotation. Named locations should use authoritative
       identifiers when available.
+
     slots:
       - location_id
       - name
@@ -873,6 +874,7 @@ enums:
       annual:
       multi_year_epoch:
       timeless:
+      multi_day:
   CalendarEnum:
     exact_mappings:
       - amadeus:CalendarEnum
