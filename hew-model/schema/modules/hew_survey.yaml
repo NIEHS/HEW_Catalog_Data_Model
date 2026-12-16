@@ -97,12 +97,7 @@ classes:
         range: string
         equals_string: survey_dataset
 
-  Population:
-    description: A target population, cohort, or study sample for a survey.
-    slots:
-      - id
-      - name
-      - description
+
 
 slots:
   survey_constructs:
@@ -115,12 +110,9 @@ slots:
     range: SurveyQuestion
     inlined_as_list: true
     description: Questions in instrument order.
-  target_population:
-    description: "Population for which the survey instrument is intended, referenced by identifier."
-    range: Population
   population_tags:
     multivalued: true
-    range: uriorcurie
+    range: PopulationEnum
     description: Controlled population tags selected for the resource.
   administered_by:
     description: "Type of person expected to administer or complete the instrument."
@@ -210,10 +202,6 @@ slots:
     description: "Survey instruments used to collect the dataset's responses, referenced by identifier."
     multivalued: true
     range: SurveyInstrument
-  population:
-    description: "Population or study sample represented in the survey dataset, referenced by identifier."
-    range: Population
-
   adapted_from_details:
     description: Name or description and optional identifier for adapted from. Use reference_id for
       a URI/CURIE; names and descriptions remain literal text.
@@ -237,6 +225,10 @@ enums:
       trained_non_expert:
       untrained_non_expert:
       not_applicable:
+      other:
+  PopulationEnum:
+    permissible_values:
+      # Deep will put all his values in to this enum
       other:
   AdministrationModeEnum:
     permissible_values:
