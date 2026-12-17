@@ -14,32 +14,41 @@
             "type": "string"
         },
         "AdministeredByEnum": {
-            "description": "",
+            "description": "Type of person expected to administer or complete the instrument, from the DR2 ADM_* taxonomy. Write-in values (ADM_WI) are excluded.",
             "enum": [
                 "medical_professional",
+                "not_applicable",
                 "parent_or_teacher",
                 "researcher_or_professional_interviewer",
                 "self_administered",
                 "trained_non_expert",
-                "untrained_non_expert",
-                "not_applicable",
-                "other"
+                "untrained_non_expert"
             ],
             "title": "AdministeredByEnum",
             "type": "string"
         },
         "AdministrationModeEnum": {
-            "description": "",
+            "description": "Mode through which the instrument is administered, from the DR2 MOD_* taxonomy. Write-in values (MOD_WI) are excluded.",
             "enum": [
-                "web",
-                "telephone",
                 "in_person_interview",
+                "online_or_mobile_app",
                 "paper",
-                "mail",
-                "mixed_mode",
-                "other"
+                "phone_interview",
+                "not_applicable"
             ],
             "title": "AdministrationModeEnum",
+            "type": "string"
+        },
+        "AdministrationTimeEnum": {
+            "description": "Time range required to complete or administer the instrument, from the DR2 LEN_* taxonomy. Write-in values (LEN_WI) are excluded.",
+            "enum": [
+                "minutes_1_to_15",
+                "minutes_16_to_30",
+                "minutes_31_to_60",
+                "minutes_over_60",
+                "not_applicable"
+            ],
+            "title": "AdministrationTimeEnum",
             "type": "string"
         },
         "AdministrativeSpatialResolution": {
@@ -887,6 +896,22 @@
             "title": "ConceptStatusEnum",
             "type": "string"
         },
+        "DR2ResourceTypeEnum": {
+            "description": "DR2 resource type classifications from the RT_* taxonomy. A survey instrument may carry one or more types simultaneously. Write-in values (RT_WI) are excluded.",
+            "enum": [
+                "consent_form",
+                "data_dictionary",
+                "guideline",
+                "instructional_manual",
+                "research_protocol",
+                "sample_collection_form",
+                "survey_questionnaire",
+                "toolkit",
+                "video"
+            ],
+            "title": "DR2ResourceTypeEnum",
+            "type": "string"
+        },
         "DataDictionary": {
             "additionalProperties": false,
             "description": "A structured description of variables, fields, measures, or data elements.",
@@ -1459,24 +1484,24 @@
             "type": "object"
         },
         "EaseOfUseEnum": {
-            "description": "",
+            "description": "Qualitative assessment of the instrument's ease of use, from the DR2 USE_* taxonomy.",
             "enum": [
                 "easy",
                 "moderate",
-                "difficult"
+                "difficult",
+                "not_applicable"
             ],
             "title": "EaseOfUseEnum",
             "type": "string"
         },
         "ElectronicDataCaptureEnum": {
-            "description": "",
+            "description": "Electronic data capture platform used or supported by the instrument, from the DR2 EDC_* taxonomy. Write-in values (EDC_WI) are excluded.",
             "enum": [
                 "epi_info",
                 "github",
                 "qualtrics",
                 "redcap",
-                "not_applicable",
-                "other"
+                "not_applicable"
             ],
             "title": "ElectronicDataCaptureEnum",
             "type": "string"
@@ -1667,6 +1692,68 @@
             ],
             "title": "EnvironmentalVariable",
             "type": "object"
+        },
+        "EventTypeEnum": {
+            "description": "Disaster or hazard event types from the DR2 EV_* taxonomy. Collapses the two-level EV_ hierarchy into a single flat list. Write-in values (EV_WI, EV_EXW_WI, EV_GEO_WI) are excluded.",
+            "enum": [
+                "chemical_contamination_or_release_event",
+                "extreme_weather_related_event",
+                "drought",
+                "flood",
+                "hurricane",
+                "temperature",
+                "tornado_or_wind_storm",
+                "wildfire",
+                "geologic_event",
+                "earthquake",
+                "landslide",
+                "volcanic_eruption",
+                "humanitarian_event",
+                "infectious_disease_outbreak",
+                "large_scale_accident",
+                "large_scale_violence_or_terrorism",
+                "radiation_contamination_or_release_event"
+            ],
+            "title": "EventTypeEnum",
+            "type": "string"
+        },
+        "ExposureAgentEnum": {
+            "description": "Exposure agent types from the DR2 EXP_* taxonomy. Collapses the four-level EXP_ hierarchy into a single flat list. Write-in values (EXP_WI, EXP_PH_WI) are excluded.",
+            "enum": [
+                "biological_or_infectious_agent",
+                "allergen",
+                "bacteria",
+                "mold_fungus",
+                "virus",
+                "sars_cov_2_sars_cov_1_mers",
+                "multisystem_inflammatory_syndrome_in_children_mis_c",
+                "long_covid_post_acute_sequelae_of_covid_pasc",
+                "dengue",
+                "ebola",
+                "influenza",
+                "h1n1",
+                "west_nile_virus",
+                "zika_virus",
+                "chemical_agent",
+                "air_pollutant",
+                "carbon_monoxide",
+                "ground_level_ozone",
+                "particulate_matter",
+                "polyaromatic_hydrocarbon",
+                "asbestos",
+                "hormone_disruptor_or_hormone_mimic",
+                "metal",
+                "mixture",
+                "nanomaterial",
+                "pesticide_herbicide_fungicide",
+                "physical_or_violence_agent",
+                "bomb_or_improvised_explosive_device_ied",
+                "debris",
+                "noise",
+                "radiological_agent"
+            ],
+            "title": "ExposureAgentEnum",
+            "type": "string"
         },
         "ExternalExposureLinkage": {
             "additionalProperties": false,
@@ -3312,6 +3399,36 @@
             "title": "HEWSystematicReviewAnnotation",
             "type": "object"
         },
+        "HealthImpactEnum": {
+            "description": "Health impact or organ system types from the DR2 HI_* taxonomy. Collapses the two-level HI_ hierarchy into a single flat list. Write-in values (HI_WI) are excluded.",
+            "enum": [
+                "cancer",
+                "circulatory_cardiovascular",
+                "dermatological_or_exocrine",
+                "developmental",
+                "birth_outcomes",
+                "cognitive_or_neurological_or_psychological_disorder",
+                "pubertal_timing",
+                "diabetes_or_obesity",
+                "digestive_or_excretory",
+                "endocrine",
+                "hepatic",
+                "injury",
+                "infectious_disease",
+                "immune_or_lymphatic",
+                "malnutrition_or_food_insecurity",
+                "mental_health_or_well_being",
+                "morbidity_or_mortality",
+                "neurological_or_nervous_system",
+                "pregnancy",
+                "renal_or_urinary",
+                "reproductive",
+                "respiratory",
+                "skeletal"
+            ],
+            "title": "HealthImpactEnum",
+            "type": "string"
+        },
         "InformationSourceEnum": {
             "description": "",
             "enum": [
@@ -4387,35 +4504,6 @@
             "title": "Person",
             "type": "object"
         },
-        "Population": {
-            "additionalProperties": false,
-            "description": "A target population, cohort, or study sample for a survey.",
-            "properties": {
-                "description": {
-                    "description": "Free-text account of the entity, its purpose, or its contents.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "id": {
-                    "description": "Stable URI or CURIE identifying this entity.",
-                    "type": "string"
-                },
-                "name": {
-                    "description": "Human-readable name of the entity or variable.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                }
-            },
-            "required": [
-                "id"
-            ],
-            "title": "Population",
-            "type": "object"
-        },
         "ProcessingMethod": {
             "additionalProperties": false,
             "description": "A catalog-level account of how a resource or exposure estimate was produced. Detailed execution settings and run history remain in the linked provenance system.",
@@ -4912,6 +5000,34 @@
             "title": "QuantitativeSpatialResolution",
             "type": "object"
         },
+        "QuestionCountEnum": {
+            "description": "Number range of questions in the instrument, from the DR2 NUM_* taxonomy. Single-select; no write-in exists for this field.",
+            "enum": [
+                "questions_1_to_25",
+                "questions_26_to_50",
+                "questions_51_to_74",
+                "questions_75_to_99",
+                "questions_100_or_more",
+                "not_applicable"
+            ],
+            "title": "QuestionCountEnum",
+            "type": "string"
+        },
+        "ReadabilityLevelEnum": {
+            "description": "Flesch-Kincaid readability score range for the instrument, from the DR2 FK_* taxonomy. Higher scores indicate easier readability. N/A is excluded as it carries no readability information.",
+            "enum": [
+                "grade_5",
+                "grade_6",
+                "grade_7",
+                "grade_8_to_9",
+                "grade_10_to_12",
+                "college",
+                "college_graduate",
+                "professional"
+            ],
+            "title": "ReadabilityLevelEnum",
+            "type": "string"
+        },
         "ReferenceTypeEnum": {
             "description": "",
             "enum": [
@@ -4921,6 +5037,16 @@
                 "assessment_book_report"
             ],
             "title": "ReferenceTypeEnum",
+            "type": "string"
+        },
+        "ResearchProgramEnum": {
+            "description": "Research program or funding initiative from the DR2 RP_* taxonomy. Write-in values (RP_WI) are excluded.",
+            "enum": [
+                "not_applicable",
+                "radx_up",
+                "socio_behavioral_economic"
+            ],
+            "title": "ResearchProgramEnum",
             "type": "string"
         },
         "ResolutionAxisEnum": {
@@ -6347,6 +6473,29 @@
             "title": "SpatiotemporalExposure",
             "type": "object"
         },
+        "SpecialTopicEnum": {
+            "description": "Special topic areas from the DR2 ST_* taxonomy. Collapses the two-level ST_ hierarchy into a single flat list. No write-in exists for this taxonomy.",
+            "enum": [
+                "community_impacts",
+                "comorbidities",
+                "demographics",
+                "diagnosis_or_status_or_treatment_or_recovery",
+                "domestic_violence_or_family_impacts",
+                "government_support",
+                "illicit_drug_use_or_substance_abuse",
+                "lifestyle_or_quality_of_life",
+                "perceptions",
+                "preparedness",
+                "risk_reduction_behaviors",
+                "vaccine_related",
+                "social_determinants_of_health",
+                "social_support_or_resilience",
+                "symptoms",
+                "travel_history"
+            ],
+            "title": "SpecialTopicEnum",
+            "type": "string"
+        },
         "SurveyConstruct": {
             "additionalProperties": false,
             "description": "A construct, domain, or scale measured by a survey instrument.",
@@ -6620,13 +6769,6 @@
                         "null"
                     ]
                 },
-                "population": {
-                    "description": "Population or study sample represented in the survey dataset, referenced by identifier.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
                 "processing_methods": {
                     "description": "Descriptions of the methods used to produce the resource or exposure estimate; these are not executable requests.",
                     "items": {
@@ -6798,6 +6940,14 @@
         "SurveyInstrument": {
             "additionalProperties": false,
             "description": "A questionnaire, interview guide, assessment instrument, scale, or protocol used to collect HEW-relevant survey data.",
+            "if": {
+                "properties": {
+                    "general_or_targeted": {}
+                },
+                "required": [
+                    "general_or_targeted"
+                ]
+            },
             "properties": {
                 "access_rights": {
                     "anyOf": [
@@ -6853,11 +7003,15 @@
                     "description": "Mode through which the instrument is administered, such as web, telephone, or paper."
                 },
                 "administration_time": {
-                    "description": "Expected time required to complete or administer the resource.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AdministrationTimeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Time range required to complete or administer the resource (DR2 LEN_* taxonomy)."
                 },
                 "aliases": {
                     "description": "Alternate labels or synonyms for a concept, variable, or coded term. These are useful for facets, search indexing, and user-facing displays without changing the canonical id.",
@@ -6973,6 +7127,16 @@
                         "null"
                     ]
                 },
+                "dr2_resource_type": {
+                    "description": "DR2 resource type classification(s) for the instrument (DR2 RT_* taxonomy). Supplements the HEW resource_type field with the original DR2 vocabulary. A resource may have multiple types simultaneously (e.g. Research Protocol and Toolkit). Write-in values (RT_WI) are excluded.",
+                    "items": {
+                        "$ref": "#/$defs/DR2ResourceTypeEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "ease_of_use": {
                     "anyOf": [
                         {
@@ -6996,9 +7160,9 @@
                     "description": "Electronic data capture platform used or supported by the instrument."
                 },
                 "event_types": {
-                    "description": "Free-text event or disaster labels for which the resource is appropriate. No controlled vocabulary or identifier source is currently specified.",
+                    "description": "Event or disaster types for which the resource is appropriate (DR2 EV_* taxonomy). Sub-event types are collapsed into a single flat controlled list alongside their parent categories.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/EventTypeEnum"
                     },
                     "type": [
                         "array",
@@ -7016,9 +7180,9 @@
                     ]
                 },
                 "exposure_agents": {
-                    "description": "Exposure-agent concepts addressed by the resource.",
+                    "description": "Exposure agent types addressed by the resource (DR2 EXP_* taxonomy). Sub-agent types are collapsed into a single flat controlled list alongside their parent categories.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/ExposureAgentEnum"
                     },
                     "type": [
                         "array",
@@ -7045,6 +7209,13 @@
                         "null"
                     ]
                 },
+                "general_or_targeted": {
+                    "description": "Whether the survey targets a general population (true) or a specific sub-population (false / targeted). When false, the targeted_* slots should be populated to describe the specific population.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
                 "geographic_features": {
                     "description": "Resource-level or location-level geographic features such as urban or rural.",
                     "items": {
@@ -7066,9 +7237,9 @@
                     ]
                 },
                 "health_impacts": {
-                    "description": "Health-impact concepts addressed by the resource.",
+                    "description": "Health impact or organ system types addressed by the resource (DR2 HI_* taxonomy). Sub-types are collapsed into a single flat controlled list alongside their parent categories.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/HealthImpactEnum"
                     },
                     "type": [
                         "array",
@@ -7114,16 +7285,6 @@
                         "null"
                     ]
                 },
-                "population_tags": {
-                    "description": "Controlled population tags selected for the resource.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "processing_methods": {
                     "description": "Descriptions of the methods used to produce the resource or exposure estimate; these are not executable requests.",
                     "items": {
@@ -7143,18 +7304,26 @@
                     ]
                 },
                 "question_count": {
-                    "description": "Number or number range of questions in the instrument.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuestionCountEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Number range of questions in the instrument (DR2 NUM_* taxonomy)."
                 },
                 "readability_level": {
-                    "description": "Flesch-Kincaid grade level, when available.",
-                    "type": [
-                        "number",
-                        "null"
-                    ]
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ReadabilityLevelEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Flesch-Kincaid readability score range for the instrument (DR2 FK_* taxonomy)."
                 },
                 "related_mappings": {
                     "description": "Semantically related concept identifiers for broader, narrower, or associated concepts used in search, graph navigation, or faceting.",
@@ -7187,9 +7356,9 @@
                     ]
                 },
                 "research_program": {
-                    "description": "Research programs or funding initiatives associated with the resource.",
+                    "description": "Research program or funding initiative associated with the resource (DR2 RP_* taxonomy).",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/ResearchProgramEnum"
                     },
                     "type": [
                         "array",
@@ -7250,9 +7419,9 @@
                     ]
                 },
                 "special_topics": {
-                    "description": "Special-topic concepts addressed by the resource.",
+                    "description": "Special topic areas addressed by the resource (DR2 ST_* taxonomy). Sub-topics are collapsed into a single flat controlled list.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/SpecialTopicEnum"
                     },
                     "type": [
                         "array",
@@ -7297,10 +7466,43 @@
                         "null"
                     ]
                 },
-                "target_population": {
-                    "description": "Population for which the survey instrument is intended, referenced by identifier.",
+                "targeted_age": {
+                    "description": "Age groups targeted by the survey. Only populated when general_or_targeted is false (targeted survey). Collapses all DR2 POP_AG_* sub-options into a single controlled list.",
+                    "items": {
+                        "$ref": "#/$defs/TargetedAgeEnum"
+                    },
                     "type": [
-                        "string",
+                        "array",
+                        "null"
+                    ]
+                },
+                "targeted_occupation": {
+                    "description": "Occupation or worker groups targeted by the survey. Only populated when general_or_targeted is false (targeted survey). Collapses all DR2 POP_WK_* sub-options into a single controlled list.",
+                    "items": {
+                        "$ref": "#/$defs/TargetedOccupationEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "targeted_sex_or_gender": {
+                    "description": "Sex or gender groups targeted by the survey. Only populated when general_or_targeted is false (targeted survey). Collapses all DR2 POP_SX_* sub-options into a single controlled list.",
+                    "items": {
+                        "$ref": "#/$defs/TargetedSexOrGenderEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "targeted_special_population": {
+                    "description": "Special populations targeted by the survey. Only populated when general_or_targeted is false (targeted survey). Collapses all DR2 POP_SP_* sub-options (including evacuee/refugee sub-types) into a single controlled list.",
+                    "items": {
+                        "$ref": "#/$defs/TargetedSpecialPopulationEnum"
+                    },
+                    "type": [
+                        "array",
                         "null"
                     ]
                 },
@@ -7341,6 +7543,32 @@
                 "id",
                 "resource_type"
             ],
+            "then": {
+                "properties": {
+                    "targeted_age": {
+                        "items": {},
+                        "type": "array"
+                    },
+                    "targeted_occupation": {
+                        "items": {},
+                        "type": "array"
+                    },
+                    "targeted_sex_or_gender": {
+                        "items": {},
+                        "type": "array"
+                    },
+                    "targeted_special_population": {
+                        "items": {},
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "targeted_age",
+                    "targeted_sex_or_gender",
+                    "targeted_special_population",
+                    "targeted_occupation"
+                ]
+            },
             "title": "SurveyInstrument",
             "type": "object"
         },
@@ -7411,6 +7639,53 @@
             ],
             "title": "SurveyQuestion",
             "type": "object"
+        },
+        "TargetedAgeEnum": {
+            "description": "Age groups that a targeted survey instrument is designed for. Collapses the DR2 POP_AG_* three-tier hierarchy into a flat list.",
+            "enum": [
+                "any_age",
+                "adult",
+                "elderly",
+                "child",
+                "adolescent_or_teen",
+                "infant"
+            ],
+            "title": "TargetedAgeEnum",
+            "type": "string"
+        },
+        "TargetedOccupationEnum": {
+            "description": "Occupation or worker groups that a targeted survey instrument is designed for. Collapses the DR2 POP_WK_* hierarchy into a flat list.",
+            "enum": [
+                "cleanup_or_remediation_worker",
+                "first_responder_or_ems_or_police_or_firefighter",
+                "healthcare_worker_or_frontline_medical_personnel",
+                "military_personnel",
+                "essential_services_worker",
+                "volunteer_or_non_professional"
+            ],
+            "title": "TargetedOccupationEnum",
+            "type": "string"
+        },
+        "TargetedSexOrGenderEnum": {
+            "description": "Sex or gender groups that a targeted survey instrument is designed for. Collapses the DR2 POP_SX_* hierarchy into a flat list.",
+            "enum": [
+                "female_or_women",
+                "pregnant_or_lactating_women"
+            ],
+            "title": "TargetedSexOrGenderEnum",
+            "type": "string"
+        },
+        "TargetedSpecialPopulationEnum": {
+            "description": "Special population groups that a targeted survey instrument is designed for. Collapses the DR2 POP_SP_* hierarchy (including evacuee/refugee sub-types) into a flat list.",
+            "enum": [
+                "evacuee",
+                "refugee",
+                "evacuee_or_refugee",
+                "ethnic_or_religion_or_tribal_member",
+                "homeless_pre_event"
+            ],
+            "title": "TargetedSpecialPopulationEnum",
+            "type": "string"
         },
         "TemporalAlignmentEnum": {
             "description": "",
