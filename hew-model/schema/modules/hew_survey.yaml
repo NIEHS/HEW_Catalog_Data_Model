@@ -396,71 +396,71 @@ enums:
       Collapses the two-level EV_ hierarchy into a single flat list.
       Write-in values (EV_WI, EV_EXW_WI, EV_GEO_WI) are excluded.
     permissible_values:
-      EV_CON:
+      chemical_contamination_or_release_event:
         meaning: DR2:EV_CON
         description: Chemical, contamination, or release event (DR2 EV_CON).
         title: "Chemical, Contamination or Release Event"
-      EV_EXW:
+      extreme_weather_related_event:
         meaning: DR2:EV_EXW
         description: Extreme weather-related event in general (DR2 EV_EXW).
         title: Extreme Weather-Related Event
-      EV_EXW_DR:
+      drought:
         meaning: DR2:EV_EXW_DR
         description: Drought (DR2 EV_EXW_DR, sub-option of Extreme Weather).
         title: Drought
-      EV_EXW_FL:
+      flood:
         meaning: DR2:EV_EXW_FL
         description: Flood (DR2 EV_EXW_FL, sub-option of Extreme Weather).
         title: Flood
-      EV_EXW_HUR:
+      hurricane:
         meaning: DR2:EV_EXW_HUR
         description: Hurricane (DR2 EV_EXW_HUR, sub-option of Extreme Weather).
         title: Hurricane
-      EV_EXW_TEM:
+      temperature:
         meaning: DR2:EV_EXW_TEM
         description: Extreme temperature event (DR2 EV_EXW_TEM, sub-option of Extreme Weather).
         title: Temperature
-      EV_EXW_TOR:
+      tornado_or_wind_storm:
         meaning: DR2:EV_EXW_TOR
         description: Tornado or wind storm (DR2 EV_EXW_TOR, sub-option of Extreme Weather).
         title: Tornado or Wind Storm
-      EV_EXW_WF:
+      wildfire:
         meaning: DR2:EV_EXW_WF
         description: Wildfire (DR2 EV_EXW_WF, sub-option of Extreme Weather).
         title: Wildfire
-      EV_GEO:
+      geologic_event:
         meaning: DR2:EV_GEO
         description: Geologic event in general (DR2 EV_GEO).
         title: Geologic Event
-      EV_GEO_EQ:
+      earthquake:
         meaning: DR2:EV_GEO_EQ
         description: Earthquake (DR2 EV_GEO_EQ, sub-option of Geologic Event).
         title: Earthquake
-      EV_GEO_LNS:
+      landslide:
         meaning: DR2:EV_GEO_LNS
         description: Landslide (DR2 EV_GEO_LNS, sub-option of Geologic Event).
         title: Landslide
-      EV_GEO_VOL:
+      volcanic_eruption:
         meaning: DR2:EV_GEO_VOL
         description: Volcanic eruption (DR2 EV_GEO_VOL, sub-option of Geologic Event).
         title: Volcanic Eruption
-      EV_HUM:
+      humanitarian_event:
         meaning: DR2:EV_HUM
         description: Humanitarian event (DR2 EV_HUM).
         title: Humanitarian Event
-      EV_ID:
+      infectious_disease_outbreak:
         meaning: DR2:EV_ID
         description: Infectious disease outbreak (DR2 EV_ID).
         title: Infectious Disease Outbreak
-      EV_AC:
+      large_scale_accident:
         meaning: DR2:EV_AC
         description: Large-scale accident (DR2 EV_AC).
         title: Large-Scale Accident
-      EV_VI:
+      large_scale_violence_or_terrorism:
         meaning: DR2:EV_VI
         description: Large-scale violence or terrorism event (DR2 EV_VI).
         title: Large-Scale Violence or Terrorism
-      EV_RAD:
+      radiation_contamination_or_release_event:
         meaning: DR2:EV_RAD
         description: Radiation, contamination, or release event (DR2 EV_RAD).
         title: "Radiation, Contamination or Release Event"
@@ -876,37 +876,109 @@ enums:
         title: 10.0-0.0 (Professional)
 
   AdministeredByEnum:
+    description: >-
+      Type of person expected to administer or complete the instrument,
+      from the DR2 ADM_* taxonomy. Write-in values (ADM_WI) are excluded.
     permissible_values:
       medical_professional:
-      parent_or_teacher:
-      researcher_or_professional_interviewer:
-      self_administered:
-      trained_non_expert:
-      untrained_non_expert:
+        meaning: DR2:ADM_MED
+        description: Medical professional (DR2 ADM_MED).
+        title: Medical Professional
       not_applicable:
-      other:
+        meaning: DR2:ADM_NA
+        description: Not applicable (DR2 ADM_NA).
+        title: N/A
+      parent_or_teacher:
+        meaning: DR2:ADM_PT
+        description: Parent or teacher (DR2 ADM_PT).
+        title: Parent or Teacher
+      researcher_or_professional_interviewer:
+        meaning: DR2:ADM_RP
+        description: Researcher or professional interviewer (DR2 ADM_RP).
+        title: Researcher or Professional Interviewer
+      self:
+        meaning: DR2:ADM_SL
+        description: Self-administered (DR2 ADM_SL).
+        title: Self
+      trained_non_expert:
+        meaning: DR2:ADM_TNE
+        description: Trained non-expert (DR2 ADM_TNE).
+        title: Trained Non-Expert
+      untrained_non_expert:
+        meaning: DR2:ADM_UNE
+        description: Untrained non-expert (DR2 ADM_UNE).
+        title: Untrained Non-Expert
   AdministrationModeEnum:
+    description: >-
+      Mode through which the instrument is administered, from the DR2 MOD_*
+      taxonomy. Write-in values (MOD_WI) are excluded.
     permissible_values:
-      web:
-      telephone:
       in_person_interview:
+        meaning: DR2:MOD_INT
+        description: In-person interview (DR2 MOD_INT).
+        title: In-Person Interview
+      online_or_mobile_app:
+        meaning: DR2:MOD_MB
+        description: Online or mobile app (DR2 MOD_MB).
+        title: Online or Mobile App
       paper:
-      mail:
-      mixed_mode:
-      other:
+        meaning: DR2:MOD_PW
+        description: Paper-based administration (DR2 MOD_PW).
+        title: Paper
+      phone_interview:
+        meaning: DR2:MOD_TI
+        description: Phone interview (DR2 MOD_TI).
+        title: Phone Interview
+      not_applicable:
+        meaning: DR2:MOD_NA
+        description: Not applicable (DR2 MOD_NA).
+        title: N/A
   EaseOfUseEnum:
+    description: >-
+      Qualitative assessment of the instrument's ease of use, from the
+      DR2 USE_* taxonomy.
     permissible_values:
       easy:
+        meaning: DR2:USE_E
+        description: Easy to use (DR2 USE_E).
+        title: Easy
       moderate:
+        meaning: DR2:USE_M
+        description: Moderate ease of use (DR2 USE_M).
+        title: Moderate
       difficult:
+        meaning: DR2:USE_D
+        description: Difficult to use (DR2 USE_D).
+        title: Difficult
+      not_applicable:
+        meaning: DR2:USE_NA
+        description: Ease of use is not applicable (DR2 n/a).
+        title: N/A
   ElectronicDataCaptureEnum:
+    description: >-
+      Electronic data capture platform used or supported by the instrument,
+      from the DR2 EDC_* taxonomy. Write-in values (EDC_WI) are excluded.
     permissible_values:
       epi_info:
+        meaning: DR2:EDC_EI
+        description: Epi Info electronic data capture platform (DR2 EDC_EI).
+        title: Epi Info
       github:
+        meaning: DR2:EDC_GH
+        description: GitHub (DR2 EDC_GH).
+        title: GitHub
       qualtrics:
+        meaning: DR2:EDC_QU
+        description: Qualtrics survey platform (DR2 EDC_QU).
+        title: Qualtrics
       redcap:
+        meaning: DR2:EDC_RC
+        description: REDCap electronic data capture platform (DR2 EDC_RC).
+        title: REDCap
       not_applicable:
-      other:
+        meaning: DR2:EDC_NA
+        description: Electronic data capture is not applicable (DR2 EDC_NA).
+        title: N/A
   ResponseTypeEnum:
     permissible_values:
       boolean:
