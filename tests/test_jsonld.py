@@ -116,8 +116,8 @@ class TestJsonLdRoundTrip(unittest.TestCase):
             "resource_type": "survey_instrument",
             "geographic_locations": ["united_states"],
             "geographic_features": ["urban"],
-            "exposure_agents": ["physical_or_violence_agent"],
-            "health_impacts": ["respiratory"],
+            "exposure_agents": ["ECTO:0000147"],
+            "health_impacts": ["MONDO:0005010"],
             "survey_constructs": [
                 {
                     "id": "HEWCONSTRUCT:asthma",

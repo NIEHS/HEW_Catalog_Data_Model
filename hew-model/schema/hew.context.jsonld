@@ -1186,38 +1186,6 @@
       },
       "@id": "targeted_special_population"
     },
-    "targeted_age": {
-      "@context": {
-        "text": "skos:notation",
-        "description": "skos:prefLabel",
-        "meaning": "@id"
-      },
-      "@id": "targeted_age"
-    },
-    "targeted_occupation": {
-      "@context": {
-        "text": "skos:notation",
-        "description": "skos:prefLabel",
-        "meaning": "@id"
-      },
-      "@id": "targeted_occupation"
-    },
-    "targeted_sex_or_gender": {
-      "@context": {
-        "text": "skos:notation",
-        "description": "skos:prefLabel",
-        "meaning": "@id"
-      },
-      "@id": "targeted_sex_or_gender"
-    },
-    "targeted_special_population": {
-      "@context": {
-        "text": "skos:notation",
-        "description": "skos:prefLabel",
-        "meaning": "@id"
-      },
-      "@id": "targeted_special_population"
-    },
     "temporal_alignment": {
       "@context": {
         "text": "skos:notation",
