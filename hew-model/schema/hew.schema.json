@@ -6973,15 +6973,14 @@
                     ]
                 },
                 "administered_by": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/AdministeredByEnum"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": "Type of person expected to administer or complete the instrument."
+                    "description": "Type of person expected to administer or complete the instrument.",
+                    "items": {
+                        "$ref": "#/$defs/AdministeredByEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "administration_mode": {
                     "anyOf": [
