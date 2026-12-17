@@ -471,127 +471,127 @@ enums:
       four-level EXP_ hierarchy into a single flat list. Write-in values
       (EXP_WI, EXP_PH_WI) are excluded.
     permissible_values:
-      EXP_BIO:
+      biological_or_infectious_agent:
         meaning: DR2:EXP_BIO
         description: Biological or infectious agent in general (DR2 EXP_BIO).
         title: Biological or Infectious Agent
-      EXP_BIO_AL:
+      allergen:
         meaning: DR2:EXP_BIO_AL
         description: Allergen (DR2 EXP_BIO_AL, sub-option of Biological).
         title: Allergen
-      EXP_BIO_BA:
+      bacteria:
         meaning: DR2:EXP_BIO_BA
         description: Bacteria (DR2 EXP_BIO_BA, sub-option of Biological).
         title: Bacteria
-      EXP_BIO_MD:
+      mold_fungus:
         meaning: DR2:EXP_BIO_MD
         description: Mold or fungus (DR2 EXP_BIO_MD, sub-option of Biological).
         title: Mold/Fungus
-      EXP_BIO_VI:
+      virus:
         meaning: DR2:EXP_BIO_VI
         description: Virus in general (DR2 EXP_BIO_VI, sub-option of Biological).
         title: Virus
-      EXP_BIO_VI_COV:
+      sars_cov_2_sars_cov_1_mers:
         meaning: DR2:EXP_BIO_VI_COV
         description: SARS-CoV-2, SARS-CoV-1, or MERS coronavirus (DR2 EXP_BIO_VI_COV, sub-option of Virus).
         title: "SARS-CoV-2, SARS-CoV-1, MERS"
-      EXP_BIO_VI_COV_MISC:
+      multisystem_inflammatory_syndrome_in_children_mis_c:
         meaning: DR2:EXP_BIO_VI_COV_MISC
         description: Multisystem Inflammatory Syndrome in Children (DR2 EXP_BIO_VI_COV_MISC, sub-option of Coronavirus).
         title: Multisystem Inflammatory Syndrome in Children (MIS-C)
-      EXP_BIO_VI_COV_PASC:
+      long_covid_post_acute_sequelae_of_covid_pasc:
         meaning: DR2:EXP_BIO_VI_COV_PASC
         description: Long COVID or Post-Acute Sequelae of COVID (DR2 EXP_BIO_VI_COV_PASC, sub-option of Coronavirus).
         title: Long COVID/Post-Acute Sequelae of COVID (PASC)
-      EXP_BIO_VI_DG:
+      dengue:
         meaning: DR2:EXP_BIO_VI_DG
         description: Dengue virus (DR2 EXP_BIO_VI_DG, sub-option of Virus).
         title: Dengue
-      EXP_BIO_VI_EB:
+      ebola:
         meaning: DR2:EXP_BIO_VI_EB
         description: Ebola virus (DR2 EXP_BIO_VI_EB, sub-option of Virus).
         title: Ebola
-      EXP_BIO_VI_FLU:
+      influenza:
         meaning: DR2:EXP_BIO_VI_FLU
         description: Influenza virus (DR2 EXP_BIO_VI_FLU, sub-option of Virus).
         title: Influenza
-      EXP_BIO_VI_H1:
+      h1n1:
         meaning: DR2:EXP_BIO_VI_H1
         description: H1N1 influenza virus (DR2 EXP_BIO_VI_H1, sub-option of Virus).
         title: H1N1
-      EXP_BIO_VI_WN:
+      west_nile_virus:
         meaning: DR2:EXP_BIO_VI_WN
         description: West Nile Virus (DR2 EXP_BIO_VI_WN, sub-option of Virus).
         title: West Nile Virus
-      EXP_BIO_VI_ZK:
+      zika_virus:
         meaning: DR2:EXP_BIO_VI_ZK
         description: Zika virus (DR2 EXP_BIO_VI_ZK, sub-option of Virus).
         title: Zika Virus
-      EXP_CH:
+      chemical_agent:
         meaning: DR2:EXP_CH
         description: Chemical agent in general (DR2 EXP_CH).
         title: Chemical Agent
-      EXP_CH_AP:
+      air_pollutant:
         meaning: DR2:EXP_CH_AP
         description: Air pollutant in general (DR2 EXP_CH_AP, sub-option of Chemical).
         title: Air Pollutant
-      EXP_CH_AP_CO:
+      carbon_monoxide:
         meaning: DR2:EXP_CH_AP_CO
         description: Carbon monoxide (DR2 EXP_CH_AP_CO, sub-option of Air Pollutant).
         title: Carbon Monoxide
-      EXP_CH_AP_OZ:
+      ground_level_ozone:
         meaning: DR2:EXP_CH_AP_OZ
         description: Ground level ozone (DR2 EXP_CH_AP_OZ, sub-option of Air Pollutant).
         title: Ground Level Ozone
-      EXP_CH_AP_PM:
+      particulate_matter:
         meaning: DR2:EXP_CH_AP_PM
         description: Particulate matter (DR2 EXP_CH_AP_PM, sub-option of Air Pollutant).
         title: Particulate Matter
-      EXP_CH_AP_PAH:
+      polyaromatic_hydrocarbon:
         meaning: DR2:EXP_CH_AP_PAH
         description: Polyaromatic hydrocarbon (DR2 EXP_CH_AP_PAH, sub-option of Air Pollutant).
         title: Polyaromatic Hydrocarbon
-      EXP_CH_AS:
+      asbestos:
         meaning: DR2:EXP_CH_AS
         description: Asbestos (DR2 EXP_CH_AS, sub-option of Chemical).
         title: Asbestos
-      EXP_CH_HM:
+      hormone_disruptor_or_hormone_mimic:
         meaning: DR2:EXP_CH_HM
         description: Hormone disruptor or hormone mimic (DR2 EXP_CH_HM, sub-option of Chemical).
         title: Hormone Disruptor or Hormone Mimic
-      EXP_CH_MET:
+      metal:
         meaning: DR2:EXP_CH_MET
         description: Metal (DR2 EXP_CH_MET, sub-option of Chemical).
         title: Metal
-      EXP_CH_MX:
+      mixture:
         meaning: DR2:EXP_CH_MX
         description: Chemical mixture (DR2 EXP_CH_MX, sub-option of Chemical).
         title: Mixture
-      EXP_CH_NM:
+      nanomaterial:
         meaning: DR2:EXP_CH_NM
         description: Nanomaterial (DR2 EXP_CH_NM, sub-option of Chemical).
         title: Nanomaterial
-      EXP_CH_CD:
+      pesticide_herbicide_fungicide:
         meaning: DR2:EXP_CH_CD
         description: Pesticide, herbicide, or fungicide (DR2 EXP_CH_CD, sub-option of Chemical).
         title: Pesticide/Herbicide/Fungicide
-      EXP_PH:
+      physical_or_violence_agent:
         meaning: DR2:EXP_PH
         description: Physical or violence agent in general (DR2 EXP_PH).
         title: Physical or Violence Agent
-      EXP_PH_IED:
+      bomb_or_improvised_explosive_device_ied:
         meaning: DR2:EXP_PH_IED
         description: Bomb or improvised explosive device (DR2 EXP_PH_IED, sub-option of Physical).
         title: Bomb or Improvised Explosive Device (IED)
-      EXP_PH_DB:
+      debris:
         meaning: DR2:EXP_PH_DB
         description: Debris (DR2 EXP_PH_DB, sub-option of Physical).
         title: Debris
-      EXP_PH_NS:
+      noise:
         meaning: DR2:EXP_PH_NS
         description: Noise (DR2 EXP_PH_NS, sub-option of Physical).
         title: Noise
-      EXP_RAD:
+      radiological_agent:
         meaning: DR2:EXP_RAD
         description: Radiological agent (DR2 EXP_RAD).
         title: Radiological Agent
@@ -602,91 +602,91 @@ enums:
       Collapses the two-level HI_ hierarchy into a single flat list.
       Write-in values (HI_WI) are excluded.
     permissible_values:
-      HI_CA:
+      cancer:
         meaning: DR2:HI_CA
         description: Cancer (DR2 HI_CA).
         title: Cancer
-      HI_CV:
+      circulatory_cardiovascular:
         meaning: DR2:HI_CV
         description: Circulatory or cardiovascular impacts (DR2 HI_CV).
         title: "Circulatory, Cardiovascular"
-      HI_DM:
+      dermatological_or_exocrine:
         meaning: DR2:HI_DM
         description: Dermatological or exocrine impacts (DR2 HI_DM).
         title: Dermatological or Exocrine
-      HI_DV:
+      developmental:
         meaning: DR2:HI_DV
         description: Developmental impacts in general (DR2 HI_DV).
         title: Developmental
-      HI_DV_BO:
+      birth_outcomes:
         meaning: DR2:HI_DV_BO
         description: Birth outcomes (DR2 HI_DV_BO, sub-option of Developmental).
         title: Birth Outcomes
-      HI_DV_NEU:
+      cognitive_or_neurological_or_psychological_disorder:
         meaning: DR2:HI_DV_NEU
         description: Cognitive, neurological, or psychological disorder (DR2 HI_DV_NEU, sub-option of Developmental).
         title: Cognitive or Neurological or Psychological Disorder
-      HI_DV_PB:
+      pubertal_timing:
         meaning: DR2:HI_DV_PB
         description: Pubertal timing (DR2 HI_DV_PB, sub-option of Developmental).
         title: Pubertal Timing
-      HI_OB:
+      diabetes_or_obesity:
         meaning: DR2:HI_OB
         description: Diabetes or obesity (DR2 HI_OB).
         title: Diabetes or Obesity
-      HI_DIG:
+      digestive_or_excretory:
         meaning: DR2:HI_DIG
         description: Digestive or excretory impacts (DR2 HI_DIG).
         title: Digestive or Excretory
-      HI_EN:
+      endocrine:
         meaning: DR2:HI_EN
         description: Endocrine impacts (DR2 HI_EN).
         title: Endocrine
-      HI_HEP:
+      hepatic:
         meaning: DR2:HI_HEP
         description: Hepatic impacts (DR2 HI_HEP).
         title: Hepatic
-      HI_IN:
+      injury:
         meaning: DR2:HI_IN
         description: Injury (DR2 HI_IN).
         title: Injury
-      HI_IM:
+      immune_or_lymphatic:
         meaning: DR2:HI_IM
         description: Immune or lymphatic impacts (DR2 HI_IM).
         title: Immune or Lymphatic
-      HI_MN:
+      malnutrition_or_food_insecurity:
         meaning: DR2:HI_MN
         description: Malnutrition or food insecurity (DR2 HI_MN).
         title: Malnutrition or Food Insecurity
-      HI_MH:
+      mental_health_or_well_being:
         meaning: DR2:HI_MH
         description: Mental health or well-being impacts (DR2 HI_MH).
         title: Mental Health or Well-Being
-      HI_MB:
+      morbidity_or_mortality:
         meaning: DR2:HI_MB
         description: Morbidity or mortality (DR2 HI_MB).
         title: Morbidity or Mortality
-      HI_NE:
+      neurological_or_nervous_system:
         meaning: DR2:HI_NE
         description: Neurological or nervous system impacts (DR2 HI_NE).
         title: Neurological or Nervous System
-      HI_PG:
+      pregnancy:
         meaning: DR2:HI_PG
         description: Pregnancy-related impacts (DR2 HI_PG).
         title: Pregnancy
-      HI_REN:
+      renal_or_urinary:
         meaning: DR2:HI_REN
         description: Renal or urinary impacts (DR2 HI_REN).
         title: Renal or Urinary
-      HI_RE:
+      reproductive:
         meaning: DR2:HI_RE
         description: Reproductive impacts (DR2 HI_RE).
         title: Reproductive
-      HI_RSP:
+      respiratory:
         meaning: DR2:HI_RSP
         description: Respiratory impacts (DR2 HI_RSP).
         title: Respiratory
-      HI_SK:
+      skeletal:
         meaning: DR2:HI_SK
         description: Skeletal impacts (DR2 HI_SK).
         title: Skeletal
@@ -697,67 +697,67 @@ enums:
       two-level ST_ hierarchy into a single flat list. No write-in exists
       for this taxonomy.
     permissible_values:
-      ST_CI:
+      community_impacts:
         meaning: DR2:ST_CI
         description: Community impacts (DR2 ST_CI).
         title: Community Impacts
-      ST_CM:
+      comorbidities:
         meaning: DR2:ST_CM
         description: Comorbidities (DR2 ST_CM).
         title: Comorbidities
-      ST_DEM:
+      demographics:
         meaning: DR2:ST_DEM
         description: Demographics (DR2 ST_DEM).
         title: Demographics
-      ST_DG:
+      diagnosis_or_status_or_treatment_or_recovery:
         meaning: DR2:ST_DG
         description: Diagnosis, status, treatment, or recovery (DR2 ST_DG).
         title: Diagnosis or Status or Treatment or Recovery
-      ST_DV:
+      domestic_violence_or_family_impacts:
         meaning: DR2:ST_DV
         description: Domestic violence or family impacts (DR2 ST_DV).
         title: Domestic Violence or Family Impacts
-      ST_GOV:
+      government_support:
         meaning: DR2:ST_GOV
         description: Government support (DR2 ST_GOV).
         title: Government Support
-      ST_SA:
+      illicit_drug_use_or_substance_abuse:
         meaning: DR2:ST_SA
         description: Illicit drug use or substance abuse (DR2 ST_SA).
         title: Illicit Drug Use or Substance Abuse
-      ST_QL:
+      lifestyle_or_quality_of_life:
         meaning: DR2:ST_QL
         description: Lifestyle or quality of life (DR2 ST_QL).
         title: Lifestyle or Quality of Life
-      ST_PER:
+      perceptions:
         meaning: DR2:ST_PER
         description: Perceptions (DR2 ST_PER).
         title: Perceptions
-      ST_PREP:
+      preparedness:
         meaning: DR2:ST_PREP
         description: Preparedness (DR2 ST_PREP).
         title: Preparedness
-      ST_RR:
+      risk_reduction_behaviors:
         meaning: DR2:ST_RR
         description: Risk reduction behaviors in general (DR2 ST_RR).
         title: Risk Reduction Behaviors
-      ST_RR_VAC:
+      vaccine_related:
         meaning: DR2:ST_RR_VAC
         description: Vaccine-related risk reduction behaviors (DR2 ST_RR_VAC, sub-option of Risk Reduction Behaviors).
         title: Vaccine-related
-      ST_SOC:
+      social_determinants_of_health:
         meaning: DR2:ST_SOC
         description: Social determinants of health (DR2 ST_SOC).
         title: Social Determinants of Health
-      ST_RES:
+      social_support_or_resilience:
         meaning: DR2:ST_RES
         description: Social support or resilience (DR2 ST_RES).
         title: Social Support or Resilience
-      ST_SX:
+      symptoms:
         meaning: DR2:ST_SX
         description: Symptoms (DR2 ST_SX).
         title: Symptoms
-      ST_TRV:
+      travel_history:
         meaning: DR2:ST_TRV
         description: Travel history (DR2 ST_TRV).
         title: Travel History
@@ -767,15 +767,15 @@ enums:
       Research program or funding initiative from the DR2 RP_* taxonomy.
       Write-in values (RP_WI) are excluded.
     permissible_values:
-      RP_NA:
+      not_applicable:
         meaning: DR2:RP_NA
         description: Not applicable; resource is not an outcome of a specific program (DR2 RP_NA).
         title: N/A
-      RP_RAD:
+      radx_up:
         meaning: DR2:RP_RAD
         description: Rapid Acceleration of Diagnostics-Underserved Populations program (DR2 RP_RAD).
         title: Rapid Acceleration of Diagnostics-Underserved Populations (RADx-UP)
-      RP_SOC:
+      socio_behavioral_economic:
         meaning: DR2:RP_SOC
         description: Socio-Behavioral-Economic research program (DR2 RP_SOC).
         title: Socio-Behavioral-Economic (SBE)
@@ -785,23 +785,23 @@ enums:
       Time range required to complete or administer the instrument, from
       the DR2 LEN_* taxonomy. Write-in values (LEN_WI) are excluded.
     permissible_values:
-      LEN_1:
+      minutes_1_to_15:
         meaning: DR2:LEN_1
         description: Administration time of 1 to 15 minutes (DR2 LEN_1).
         title: 1-15
-      LEN_16:
+      minutes_16_to_30:
         meaning: DR2:LEN_16
         description: Administration time of 16 to 30 minutes (DR2 LEN_16).
         title: 16-30
-      LEN_31:
+      minutes_31_to_60:
         meaning: DR2:LEN_31
         description: Administration time of 31 to 60 minutes (DR2 LEN_31).
         title: 31-60
-      LEN_60:
+      minutes_over_60:
         meaning: DR2:LEN_60
         description: Administration time of more than 60 minutes (DR2 LEN_60).
         title: 60+
-      LEN_NA:
+      not_applicable:
         meaning: DR2:LEN_NA
         description: Administration time is not applicable (DR2 LEN_NA).
         title: N/A
@@ -811,27 +811,27 @@ enums:
       Number range of questions in the instrument, from the DR2 NUM_*
       taxonomy. Single-select; no write-in exists for this field.
     permissible_values:
-      NUM_1:
+      questions_1_to_25:
         meaning: DR2:NUM_1
         description: Instrument contains 1 to 25 questions (DR2 NUM_1).
         title: 1-25
-      NUM_26:
+      questions_26_to_50:
         meaning: DR2:NUM_26
         description: Instrument contains 26 to 50 questions (DR2 NUM_26).
         title: 26-50
-      NUM_51:
+      questions_51_to_74:
         meaning: DR2:NUM_51
         description: Instrument contains 51 to 74 questions (DR2 NUM_51).
         title: 51-74
-      NUM_75:
+      questions_75_to_99:
         meaning: DR2:NUM_75
         description: Instrument contains 75 to 99 questions (DR2 NUM_75).
         title: 75-99
-      NUM_GT:
+      questions_100_or_more:
         meaning: DR2:NUM_GT
         description: Instrument contains 100 or more questions (DR2 NUM_GT).
         title: 100+
-      NUM_NA:
+      not_applicable:
         meaning: DR2:NUM_NA
         description: Question count is not applicable (DR2 n/a).
         title: N/A
@@ -842,35 +842,35 @@ enums:
       DR2 FK_* taxonomy. Higher scores indicate easier readability.
       N/A is excluded as it carries no readability information.
     permissible_values:
-      FK_100:
+      grade_5:
         meaning: DR2:FK_100
         description: Flesch-Kincaid score 100.00 - 90.00, approximately 5th grade reading level (DR2 FK_100).
         title: 100.00-90.00 (5th grade)
-      FK_90:
+      grade_6:
         meaning: DR2:FK_90
         description: Flesch-Kincaid score 90.0 - 80.0, approximately 6th grade reading level (DR2 FK_90).
         title: 90.0-80.0 (6th grade)
-      FK_80:
+      grade_7:
         meaning: DR2:FK_80
         description: Flesch-Kincaid score 80.0 - 70.0, approximately 7th grade reading level (DR2 FK_80).
         title: 80.0-70.0 (7th grade)
-      FK_70:
+      grade_8_to_9:
         meaning: DR2:FK_70
         description: Flesch-Kincaid score 70.0 - 60.0, approximately 8th to 9th grade reading level (DR2 FK_70).
         title: 70.0-60.0 (8th to 9th grade)
-      FK_60:
+      grade_10_to_12:
         meaning: DR2:FK_60
         description: Flesch-Kincaid score 60.0 - 50.0, approximately 10th to 12th grade reading level (DR2 FK_60).
         title: 60.0-50.0 (10th to 12th grade)
-      FK_50:
+      college:
         meaning: DR2:FK_50
         description: Flesch-Kincaid score 50.0 - 30.0, approximately college reading level (DR2 FK_50).
         title: 50.0-30.0 (College)
-      FK_30:
+      college_graduate:
         meaning: DR2:FK_30
         description: Flesch-Kincaid score 30.0 - 10.0, approximately college graduate reading level (DR2 FK_30).
         title: 30.0-10.0 (College graduate)
-      FK_10:
+      professional:
         meaning: DR2:FK_10
         description: Flesch-Kincaid score 10.0 - 0.0, professional reading level (DR2 FK_10).
         title: 10.0-0.0 (Professional)
