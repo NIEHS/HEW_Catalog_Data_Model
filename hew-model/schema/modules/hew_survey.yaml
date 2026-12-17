@@ -10,6 +10,7 @@ prefixes:
   HEW: https://w3id.org/hew/
   linkml: https://w3id.org/linkml/
   dcterms: http://purl.org/dc/terms/
+  DR2: https://portal.niehs.nih.gov/dr2/code/
 default_prefix: HEW
 default_range: string
 
@@ -30,7 +31,11 @@ classes:
       - survey_constructs
       - survey_questions
       - target_population
-      - population_tags
+      - general_or_targeted
+      - targeted_age
+      - targeted_sex_or_gender
+      - targeted_special_population
+      - targeted_occupation
       - geographic_locations
       - geographic_features
       - administered_by
@@ -54,6 +59,24 @@ classes:
       resource_type:
         range: string
         equals_string: survey_instrument
+    rules:
+      - preconditions:
+          slot_conditions:
+            general_or_targeted:
+              equals_expression: "true"
+        postconditions:
+          slot_conditions:
+            targeted_age:
+              equals_expression: "null"
+            targeted_sex_or_gender:
+              equals_expression: "null"
+            targeted_special_population:
+              equals_expression: "null"
+            targeted_occupation:
+              equals_expression: "null"
+        description: >-
+          When the survey targets a general population (general_or_targeted is true),
+          the targeted_* slots must not be populated.
 
   SurveyConstruct:
     mixins:
@@ -110,10 +133,41 @@ slots:
     range: SurveyQuestion
     inlined_as_list: true
     description: Questions in instrument order.
-  population_tags:
+  general_or_targeted:
+    range: boolean
+    description: >-
+      Whether the survey targets a general population (true) or a specific
+      sub-population (false / targeted). When false, the targeted_* slots
+      should be populated to describe the specific population.
+  targeted_age:
     multivalued: true
-    range: PopulationEnum
-    description: Controlled population tags selected for the resource.
+    range: TargetedAgeEnum
+    description: >-
+      Age groups targeted by the survey. Only populated when general_or_targeted
+      is false (targeted survey). Collapses all DR2 POP_AG_* sub-options into a
+      single controlled list.
+  targeted_sex_or_gender:
+    multivalued: true
+    range: TargetedSexOrGenderEnum
+    description: >-
+      Sex or gender groups targeted by the survey. Only populated when
+      general_or_targeted is false (targeted survey). Collapses all DR2
+      POP_SX_* sub-options into a single controlled list.
+  targeted_special_population:
+    multivalued: true
+    range: TargetedSpecialPopulationEnum
+    description: >-
+      Special populations targeted by the survey. Only populated when
+      general_or_targeted is false (targeted survey). Collapses all DR2
+      POP_SP_* sub-options (including evacuee/refugee sub-types) into a
+      single controlled list.
+  targeted_occupation:
+    multivalued: true
+    range: TargetedOccupationEnum
+    description: >-
+      Occupation or worker groups targeted by the survey. Only populated when
+      general_or_targeted is false (targeted survey). Collapses all DR2
+      POP_WK_* sub-options into a single controlled list.
   administered_by:
     description: "Type of person expected to administer or complete the instrument."
     range: AdministeredByEnum
@@ -121,8 +175,10 @@ slots:
     description: "Mode through which the instrument is administered, such as web, telephone, or paper."
     range: AdministrationModeEnum
   administration_time:
-    range: string
-    description: Expected time required to complete or administer the resource.
+    range: AdministrationTimeEnum
+    description: >-
+      Time range required to complete or administer the resource
+      (DR2 LEN_* taxonomy).
   ease_of_use:
     description: "Qualitative assessment of the instrument's ease of use."
     range: EaseOfUseEnum
@@ -130,11 +186,15 @@ slots:
     description: "Electronic data capture platform used or supported by the instrument."
     range: ElectronicDataCaptureEnum
   readability_level:
-    range: float
-    description: Flesch-Kincaid grade level, when available.
+    range: ReadabilityLevelEnum
+    description: >-
+      Flesch-Kincaid readability score range for the instrument
+      (DR2 FK_* taxonomy).
   question_count:
-    range: string
-    description: Number or number range of questions in the instrument.
+    range: QuestionCountEnum
+    description: >-
+      Number range of questions in the instrument
+      (DR2 NUM_* taxonomy).
   language:
     slot_uri: dcterms:language
     range: string
@@ -149,26 +209,37 @@ slots:
     description: Resources, templates, or instruments from which this resource was adapted.
   research_program:
     multivalued: true
-    range: uriorcurie
-    description: Research programs or funding initiatives associated with the resource.
+    range: ResearchProgramEnum
+    description: >-
+      Research program or funding initiative associated with the resource
+      (DR2 RP_* taxonomy).
   event_types:
     multivalued: true
-    range: string
+    range: EventTypeEnum
     description: >-
-      Free-text event or disaster labels for which the resource is appropriate.
-      No controlled vocabulary or identifier source is currently specified.
+      Event or disaster types for which the resource is appropriate
+      (DR2 EV_* taxonomy). Sub-event types are collapsed into a single
+      flat controlled list alongside their parent categories.
   exposure_agents:
     multivalued: true
-    range: uriorcurie
-    description: Exposure-agent concepts addressed by the resource.
+    range: ExposureAgentEnum
+    description: >-
+      Exposure agent types addressed by the resource (DR2 EXP_* taxonomy).
+      Sub-agent types are collapsed into a single flat controlled list
+      alongside their parent categories.
   health_impacts:
     multivalued: true
-    range: uriorcurie
-    description: Health-impact concepts addressed by the resource.
+    range: HealthImpactEnum
+    description: >-
+      Health impact or organ system types addressed by the resource
+      (DR2 HI_* taxonomy). Sub-types are collapsed into a single flat
+      controlled list alongside their parent categories.
   special_topics:
     multivalued: true
-    range: uriorcurie
-    description: Special-topic concepts addressed by the resource.
+    range: SpecialTopicEnum
+    description: >-
+      Special topic areas addressed by the resource (DR2 ST_* taxonomy).
+      Sub-topics are collapsed into a single flat controlled list.
   position:
     range: integer
     minimum_value: 1
@@ -216,6 +287,594 @@ slots:
     inlined_as_list: true
 
 enums:
+  TargetedAgeEnum:
+    description: >-
+      Age groups that a targeted survey instrument is designed for.
+      Collapses the DR2 POP_AG_* three-tier hierarchy into a flat list.
+    permissible_values:
+      any_age:
+        meaning: DR2:POP_AG_ANY
+        description: Survey is appropriate for any age group (DR2 POP_AG_ANY).
+        title: Any Age
+      adult:
+        meaning: DR2:POP_AG_AT
+        description: Adults in general (DR2 POP_AG_AT).
+        title: Adult
+      elderly:
+        meaning: DR2:POP_AG_AT_EL
+        description: Elderly adults (DR2 POP_AG_AT_EL, sub-option of Adult).
+        title: Elderly
+      child:
+        meaning: DR2:POP_AG_CH
+        description: Children in general (DR2 POP_AG_CH).
+        title: Child
+      adolescent_or_teen:
+        meaning: DR2:POP_AG_CH_AD
+        description: Adolescents or teenagers (DR2 POP_AG_CH_AD, sub-option of Child).
+        title: Adolescent or Teen
+      infant:
+        meaning: DR2:POP_AG_CH_IN
+        description: Infants (DR2 POP_AG_CH_IN, sub-option of Child).
+        title: Infant
+
+  TargetedSexOrGenderEnum:
+    description: >-
+      Sex or gender groups that a targeted survey instrument is designed for.
+      Collapses the DR2 POP_SX_* hierarchy into a flat list.
+    permissible_values:
+      female_or_women:
+        meaning: DR2:POP_SX_W
+        description: Female participants or women in general (DR2 POP_SX_W).
+        title: Female or Women
+      pregnant_or_lactating_women:
+        meaning: DR2:POP_SX_W_PG
+        description: Pregnant or lactating women (DR2 POP_SX_W_PG, sub-option of Female or Women).
+        title: Pregnant or Lactating Women
+
+  TargetedSpecialPopulationEnum:
+    description: >-
+      Special population groups that a targeted survey instrument is designed for.
+      Collapses the DR2 POP_SP_* hierarchy (including evacuee/refugee sub-types)
+      into a flat list.
+    permissible_values:
+      evacuee:
+        meaning: DR2:POP_SP_ER_E
+        description: Evacuees (DR2 POP_SP_ER_E, sub-option of Evacuee or Refugee).
+        title: Evacuee
+      refugee:
+        meaning: DR2:POP_SP_ER_R
+        description: Refugees (DR2 POP_SP_ER_R, sub-option of Evacuee or Refugee).
+        title: Refugee
+      evacuee_or_refugee:
+        meaning: DR2:POP_SP_ER
+        description: Evacuees or refugees as a combined group (DR2 POP_SP_ER).
+        title: Evacuee or Refugee
+      ethnic_or_religion_or_tribal_member:
+        meaning: DR2:POP_SP_ET
+        description: Members of ethnic, religious, or tribal communities (DR2 POP_SP_ET).
+        title: Ethnic or Religion or Tribal Member
+      homeless_pre_event:
+        meaning: DR2:POP_SP_HM
+        description: Individuals who were homeless prior to the disaster event (DR2 POP_SP_HM).
+        title: Homeless, Pre-Event
+
+  TargetedOccupationEnum:
+    description: >-
+      Occupation or worker groups that a targeted survey instrument is designed for.
+      Collapses the DR2 POP_WK_* hierarchy into a flat list.
+    permissible_values:
+      cleanup_or_remediation_worker:
+        meaning: DR2:POP_WK_CL
+        description: Workers involved in cleanup or environmental remediation (DR2 POP_WK_CL).
+        title: Cleanup or Remediation Worker
+      first_responder_or_ems_or_police_or_firefighter:
+        meaning: DR2:POP_WK_FR
+        description: >-
+          First responders, emergency medical services personnel, law enforcement,
+          or firefighters (DR2 POP_WK_FR).
+        title: First Responder or EMS or Police or Firefighter
+      healthcare_worker_or_frontline_medical_personnel:
+        meaning: DR2:POP_WK_HW
+        description: Healthcare workers or frontline medical personnel (DR2 POP_WK_HW).
+        title: Healthcare Worker or Frontline Medical Personnel
+      military_personnel:
+        meaning: DR2:POP_WK_MP
+        description: Active duty or veteran military personnel (DR2 POP_WK_MP).
+        title: Military Personnel
+      essential_services_worker:
+        meaning: DR2:POP_WK_EW
+        description: Essential services workers (DR2 POP_WK_EW).
+        title: Essential Services Worker
+      volunteer_or_non_professional:
+        meaning: DR2:POP_WK_VOL
+        description: Volunteers or non-professional helpers (DR2 POP_WK_VOL).
+        title: Volunteer or Non-professional
+
+  EventTypeEnum:
+    description: >-
+      Disaster or hazard event types from the DR2 EV_* taxonomy.
+      Collapses the two-level EV_ hierarchy into a single flat list.
+      Write-in values (EV_WI, EV_EXW_WI, EV_GEO_WI) are excluded.
+    permissible_values:
+      EV_CON:
+        meaning: DR2:EV_CON
+        description: Chemical, contamination, or release event (DR2 EV_CON).
+        title: "Chemical, Contamination or Release Event"
+      EV_EXW:
+        meaning: DR2:EV_EXW
+        description: Extreme weather-related event in general (DR2 EV_EXW).
+        title: Extreme Weather-Related Event
+      EV_EXW_DR:
+        meaning: DR2:EV_EXW_DR
+        description: Drought (DR2 EV_EXW_DR, sub-option of Extreme Weather).
+        title: Drought
+      EV_EXW_FL:
+        meaning: DR2:EV_EXW_FL
+        description: Flood (DR2 EV_EXW_FL, sub-option of Extreme Weather).
+        title: Flood
+      EV_EXW_HUR:
+        meaning: DR2:EV_EXW_HUR
+        description: Hurricane (DR2 EV_EXW_HUR, sub-option of Extreme Weather).
+        title: Hurricane
+      EV_EXW_TEM:
+        meaning: DR2:EV_EXW_TEM
+        description: Extreme temperature event (DR2 EV_EXW_TEM, sub-option of Extreme Weather).
+        title: Temperature
+      EV_EXW_TOR:
+        meaning: DR2:EV_EXW_TOR
+        description: Tornado or wind storm (DR2 EV_EXW_TOR, sub-option of Extreme Weather).
+        title: Tornado or Wind Storm
+      EV_EXW_WF:
+        meaning: DR2:EV_EXW_WF
+        description: Wildfire (DR2 EV_EXW_WF, sub-option of Extreme Weather).
+        title: Wildfire
+      EV_GEO:
+        meaning: DR2:EV_GEO
+        description: Geologic event in general (DR2 EV_GEO).
+        title: Geologic Event
+      EV_GEO_EQ:
+        meaning: DR2:EV_GEO_EQ
+        description: Earthquake (DR2 EV_GEO_EQ, sub-option of Geologic Event).
+        title: Earthquake
+      EV_GEO_LNS:
+        meaning: DR2:EV_GEO_LNS
+        description: Landslide (DR2 EV_GEO_LNS, sub-option of Geologic Event).
+        title: Landslide
+      EV_GEO_VOL:
+        meaning: DR2:EV_GEO_VOL
+        description: Volcanic eruption (DR2 EV_GEO_VOL, sub-option of Geologic Event).
+        title: Volcanic Eruption
+      EV_HUM:
+        meaning: DR2:EV_HUM
+        description: Humanitarian event (DR2 EV_HUM).
+        title: Humanitarian Event
+      EV_ID:
+        meaning: DR2:EV_ID
+        description: Infectious disease outbreak (DR2 EV_ID).
+        title: Infectious Disease Outbreak
+      EV_AC:
+        meaning: DR2:EV_AC
+        description: Large-scale accident (DR2 EV_AC).
+        title: Large-Scale Accident
+      EV_VI:
+        meaning: DR2:EV_VI
+        description: Large-scale violence or terrorism event (DR2 EV_VI).
+        title: Large-Scale Violence or Terrorism
+      EV_RAD:
+        meaning: DR2:EV_RAD
+        description: Radiation, contamination, or release event (DR2 EV_RAD).
+        title: "Radiation, Contamination or Release Event"
+
+  ExposureAgentEnum:
+    description: >-
+      Exposure agent types from the DR2 EXP_* taxonomy. Collapses the
+      four-level EXP_ hierarchy into a single flat list. Write-in values
+      (EXP_WI, EXP_PH_WI) are excluded.
+    permissible_values:
+      EXP_BIO:
+        meaning: DR2:EXP_BIO
+        description: Biological or infectious agent in general (DR2 EXP_BIO).
+        title: Biological or Infectious Agent
+      EXP_BIO_AL:
+        meaning: DR2:EXP_BIO_AL
+        description: Allergen (DR2 EXP_BIO_AL, sub-option of Biological).
+        title: Allergen
+      EXP_BIO_BA:
+        meaning: DR2:EXP_BIO_BA
+        description: Bacteria (DR2 EXP_BIO_BA, sub-option of Biological).
+        title: Bacteria
+      EXP_BIO_MD:
+        meaning: DR2:EXP_BIO_MD
+        description: Mold or fungus (DR2 EXP_BIO_MD, sub-option of Biological).
+        title: Mold/Fungus
+      EXP_BIO_VI:
+        meaning: DR2:EXP_BIO_VI
+        description: Virus in general (DR2 EXP_BIO_VI, sub-option of Biological).
+        title: Virus
+      EXP_BIO_VI_COV:
+        meaning: DR2:EXP_BIO_VI_COV
+        description: SARS-CoV-2, SARS-CoV-1, or MERS coronavirus (DR2 EXP_BIO_VI_COV, sub-option of Virus).
+        title: "SARS-CoV-2, SARS-CoV-1, MERS"
+      EXP_BIO_VI_COV_MISC:
+        meaning: DR2:EXP_BIO_VI_COV_MISC
+        description: Multisystem Inflammatory Syndrome in Children (DR2 EXP_BIO_VI_COV_MISC, sub-option of Coronavirus).
+        title: Multisystem Inflammatory Syndrome in Children (MIS-C)
+      EXP_BIO_VI_COV_PASC:
+        meaning: DR2:EXP_BIO_VI_COV_PASC
+        description: Long COVID or Post-Acute Sequelae of COVID (DR2 EXP_BIO_VI_COV_PASC, sub-option of Coronavirus).
+        title: Long COVID/Post-Acute Sequelae of COVID (PASC)
+      EXP_BIO_VI_DG:
+        meaning: DR2:EXP_BIO_VI_DG
+        description: Dengue virus (DR2 EXP_BIO_VI_DG, sub-option of Virus).
+        title: Dengue
+      EXP_BIO_VI_EB:
+        meaning: DR2:EXP_BIO_VI_EB
+        description: Ebola virus (DR2 EXP_BIO_VI_EB, sub-option of Virus).
+        title: Ebola
+      EXP_BIO_VI_FLU:
+        meaning: DR2:EXP_BIO_VI_FLU
+        description: Influenza virus (DR2 EXP_BIO_VI_FLU, sub-option of Virus).
+        title: Influenza
+      EXP_BIO_VI_H1:
+        meaning: DR2:EXP_BIO_VI_H1
+        description: H1N1 influenza virus (DR2 EXP_BIO_VI_H1, sub-option of Virus).
+        title: H1N1
+      EXP_BIO_VI_WN:
+        meaning: DR2:EXP_BIO_VI_WN
+        description: West Nile Virus (DR2 EXP_BIO_VI_WN, sub-option of Virus).
+        title: West Nile Virus
+      EXP_BIO_VI_ZK:
+        meaning: DR2:EXP_BIO_VI_ZK
+        description: Zika virus (DR2 EXP_BIO_VI_ZK, sub-option of Virus).
+        title: Zika Virus
+      EXP_CH:
+        meaning: DR2:EXP_CH
+        description: Chemical agent in general (DR2 EXP_CH).
+        title: Chemical Agent
+      EXP_CH_AP:
+        meaning: DR2:EXP_CH_AP
+        description: Air pollutant in general (DR2 EXP_CH_AP, sub-option of Chemical).
+        title: Air Pollutant
+      EXP_CH_AP_CO:
+        meaning: DR2:EXP_CH_AP_CO
+        description: Carbon monoxide (DR2 EXP_CH_AP_CO, sub-option of Air Pollutant).
+        title: Carbon Monoxide
+      EXP_CH_AP_OZ:
+        meaning: DR2:EXP_CH_AP_OZ
+        description: Ground level ozone (DR2 EXP_CH_AP_OZ, sub-option of Air Pollutant).
+        title: Ground Level Ozone
+      EXP_CH_AP_PM:
+        meaning: DR2:EXP_CH_AP_PM
+        description: Particulate matter (DR2 EXP_CH_AP_PM, sub-option of Air Pollutant).
+        title: Particulate Matter
+      EXP_CH_AP_PAH:
+        meaning: DR2:EXP_CH_AP_PAH
+        description: Polyaromatic hydrocarbon (DR2 EXP_CH_AP_PAH, sub-option of Air Pollutant).
+        title: Polyaromatic Hydrocarbon
+      EXP_CH_AS:
+        meaning: DR2:EXP_CH_AS
+        description: Asbestos (DR2 EXP_CH_AS, sub-option of Chemical).
+        title: Asbestos
+      EXP_CH_HM:
+        meaning: DR2:EXP_CH_HM
+        description: Hormone disruptor or hormone mimic (DR2 EXP_CH_HM, sub-option of Chemical).
+        title: Hormone Disruptor or Hormone Mimic
+      EXP_CH_MET:
+        meaning: DR2:EXP_CH_MET
+        description: Metal (DR2 EXP_CH_MET, sub-option of Chemical).
+        title: Metal
+      EXP_CH_MX:
+        meaning: DR2:EXP_CH_MX
+        description: Chemical mixture (DR2 EXP_CH_MX, sub-option of Chemical).
+        title: Mixture
+      EXP_CH_NM:
+        meaning: DR2:EXP_CH_NM
+        description: Nanomaterial (DR2 EXP_CH_NM, sub-option of Chemical).
+        title: Nanomaterial
+      EXP_CH_CD:
+        meaning: DR2:EXP_CH_CD
+        description: Pesticide, herbicide, or fungicide (DR2 EXP_CH_CD, sub-option of Chemical).
+        title: Pesticide/Herbicide/Fungicide
+      EXP_PH:
+        meaning: DR2:EXP_PH
+        description: Physical or violence agent in general (DR2 EXP_PH).
+        title: Physical or Violence Agent
+      EXP_PH_IED:
+        meaning: DR2:EXP_PH_IED
+        description: Bomb or improvised explosive device (DR2 EXP_PH_IED, sub-option of Physical).
+        title: Bomb or Improvised Explosive Device (IED)
+      EXP_PH_DB:
+        meaning: DR2:EXP_PH_DB
+        description: Debris (DR2 EXP_PH_DB, sub-option of Physical).
+        title: Debris
+      EXP_PH_NS:
+        meaning: DR2:EXP_PH_NS
+        description: Noise (DR2 EXP_PH_NS, sub-option of Physical).
+        title: Noise
+      EXP_RAD:
+        meaning: DR2:EXP_RAD
+        description: Radiological agent (DR2 EXP_RAD).
+        title: Radiological Agent
+
+  HealthImpactEnum:
+    description: >-
+      Health impact or organ system types from the DR2 HI_* taxonomy.
+      Collapses the two-level HI_ hierarchy into a single flat list.
+      Write-in values (HI_WI) are excluded.
+    permissible_values:
+      HI_CA:
+        meaning: DR2:HI_CA
+        description: Cancer (DR2 HI_CA).
+        title: Cancer
+      HI_CV:
+        meaning: DR2:HI_CV
+        description: Circulatory or cardiovascular impacts (DR2 HI_CV).
+        title: "Circulatory, Cardiovascular"
+      HI_DM:
+        meaning: DR2:HI_DM
+        description: Dermatological or exocrine impacts (DR2 HI_DM).
+        title: Dermatological or Exocrine
+      HI_DV:
+        meaning: DR2:HI_DV
+        description: Developmental impacts in general (DR2 HI_DV).
+        title: Developmental
+      HI_DV_BO:
+        meaning: DR2:HI_DV_BO
+        description: Birth outcomes (DR2 HI_DV_BO, sub-option of Developmental).
+        title: Birth Outcomes
+      HI_DV_NEU:
+        meaning: DR2:HI_DV_NEU
+        description: Cognitive, neurological, or psychological disorder (DR2 HI_DV_NEU, sub-option of Developmental).
+        title: Cognitive or Neurological or Psychological Disorder
+      HI_DV_PB:
+        meaning: DR2:HI_DV_PB
+        description: Pubertal timing (DR2 HI_DV_PB, sub-option of Developmental).
+        title: Pubertal Timing
+      HI_OB:
+        meaning: DR2:HI_OB
+        description: Diabetes or obesity (DR2 HI_OB).
+        title: Diabetes or Obesity
+      HI_DIG:
+        meaning: DR2:HI_DIG
+        description: Digestive or excretory impacts (DR2 HI_DIG).
+        title: Digestive or Excretory
+      HI_EN:
+        meaning: DR2:HI_EN
+        description: Endocrine impacts (DR2 HI_EN).
+        title: Endocrine
+      HI_HEP:
+        meaning: DR2:HI_HEP
+        description: Hepatic impacts (DR2 HI_HEP).
+        title: Hepatic
+      HI_IN:
+        meaning: DR2:HI_IN
+        description: Injury (DR2 HI_IN).
+        title: Injury
+      HI_IM:
+        meaning: DR2:HI_IM
+        description: Immune or lymphatic impacts (DR2 HI_IM).
+        title: Immune or Lymphatic
+      HI_MN:
+        meaning: DR2:HI_MN
+        description: Malnutrition or food insecurity (DR2 HI_MN).
+        title: Malnutrition or Food Insecurity
+      HI_MH:
+        meaning: DR2:HI_MH
+        description: Mental health or well-being impacts (DR2 HI_MH).
+        title: Mental Health or Well-Being
+      HI_MB:
+        meaning: DR2:HI_MB
+        description: Morbidity or mortality (DR2 HI_MB).
+        title: Morbidity or Mortality
+      HI_NE:
+        meaning: DR2:HI_NE
+        description: Neurological or nervous system impacts (DR2 HI_NE).
+        title: Neurological or Nervous System
+      HI_PG:
+        meaning: DR2:HI_PG
+        description: Pregnancy-related impacts (DR2 HI_PG).
+        title: Pregnancy
+      HI_REN:
+        meaning: DR2:HI_REN
+        description: Renal or urinary impacts (DR2 HI_REN).
+        title: Renal or Urinary
+      HI_RE:
+        meaning: DR2:HI_RE
+        description: Reproductive impacts (DR2 HI_RE).
+        title: Reproductive
+      HI_RSP:
+        meaning: DR2:HI_RSP
+        description: Respiratory impacts (DR2 HI_RSP).
+        title: Respiratory
+      HI_SK:
+        meaning: DR2:HI_SK
+        description: Skeletal impacts (DR2 HI_SK).
+        title: Skeletal
+
+  SpecialTopicEnum:
+    description: >-
+      Special topic areas from the DR2 ST_* taxonomy. Collapses the
+      two-level ST_ hierarchy into a single flat list. No write-in exists
+      for this taxonomy.
+    permissible_values:
+      ST_CI:
+        meaning: DR2:ST_CI
+        description: Community impacts (DR2 ST_CI).
+        title: Community Impacts
+      ST_CM:
+        meaning: DR2:ST_CM
+        description: Comorbidities (DR2 ST_CM).
+        title: Comorbidities
+      ST_DEM:
+        meaning: DR2:ST_DEM
+        description: Demographics (DR2 ST_DEM).
+        title: Demographics
+      ST_DG:
+        meaning: DR2:ST_DG
+        description: Diagnosis, status, treatment, or recovery (DR2 ST_DG).
+        title: Diagnosis or Status or Treatment or Recovery
+      ST_DV:
+        meaning: DR2:ST_DV
+        description: Domestic violence or family impacts (DR2 ST_DV).
+        title: Domestic Violence or Family Impacts
+      ST_GOV:
+        meaning: DR2:ST_GOV
+        description: Government support (DR2 ST_GOV).
+        title: Government Support
+      ST_SA:
+        meaning: DR2:ST_SA
+        description: Illicit drug use or substance abuse (DR2 ST_SA).
+        title: Illicit Drug Use or Substance Abuse
+      ST_QL:
+        meaning: DR2:ST_QL
+        description: Lifestyle or quality of life (DR2 ST_QL).
+        title: Lifestyle or Quality of Life
+      ST_PER:
+        meaning: DR2:ST_PER
+        description: Perceptions (DR2 ST_PER).
+        title: Perceptions
+      ST_PREP:
+        meaning: DR2:ST_PREP
+        description: Preparedness (DR2 ST_PREP).
+        title: Preparedness
+      ST_RR:
+        meaning: DR2:ST_RR
+        description: Risk reduction behaviors in general (DR2 ST_RR).
+        title: Risk Reduction Behaviors
+      ST_RR_VAC:
+        meaning: DR2:ST_RR_VAC
+        description: Vaccine-related risk reduction behaviors (DR2 ST_RR_VAC, sub-option of Risk Reduction Behaviors).
+        title: Vaccine-related
+      ST_SOC:
+        meaning: DR2:ST_SOC
+        description: Social determinants of health (DR2 ST_SOC).
+        title: Social Determinants of Health
+      ST_RES:
+        meaning: DR2:ST_RES
+        description: Social support or resilience (DR2 ST_RES).
+        title: Social Support or Resilience
+      ST_SX:
+        meaning: DR2:ST_SX
+        description: Symptoms (DR2 ST_SX).
+        title: Symptoms
+      ST_TRV:
+        meaning: DR2:ST_TRV
+        description: Travel history (DR2 ST_TRV).
+        title: Travel History
+
+  ResearchProgramEnum:
+    description: >-
+      Research program or funding initiative from the DR2 RP_* taxonomy.
+      Write-in values (RP_WI) are excluded.
+    permissible_values:
+      RP_NA:
+        meaning: DR2:RP_NA
+        description: Not applicable; resource is not an outcome of a specific program (DR2 RP_NA).
+        title: N/A
+      RP_RAD:
+        meaning: DR2:RP_RAD
+        description: Rapid Acceleration of Diagnostics-Underserved Populations program (DR2 RP_RAD).
+        title: Rapid Acceleration of Diagnostics-Underserved Populations (RADx-UP)
+      RP_SOC:
+        meaning: DR2:RP_SOC
+        description: Socio-Behavioral-Economic research program (DR2 RP_SOC).
+        title: Socio-Behavioral-Economic (SBE)
+
+  AdministrationTimeEnum:
+    description: >-
+      Time range required to complete or administer the instrument, from
+      the DR2 LEN_* taxonomy. Write-in values (LEN_WI) are excluded.
+    permissible_values:
+      LEN_1:
+        meaning: DR2:LEN_1
+        description: Administration time of 1 to 15 minutes (DR2 LEN_1).
+        title: 1-15
+      LEN_16:
+        meaning: DR2:LEN_16
+        description: Administration time of 16 to 30 minutes (DR2 LEN_16).
+        title: 16-30
+      LEN_31:
+        meaning: DR2:LEN_31
+        description: Administration time of 31 to 60 minutes (DR2 LEN_31).
+        title: 31-60
+      LEN_60:
+        meaning: DR2:LEN_60
+        description: Administration time of more than 60 minutes (DR2 LEN_60).
+        title: 60+
+      LEN_NA:
+        meaning: DR2:LEN_NA
+        description: Administration time is not applicable (DR2 LEN_NA).
+        title: N/A
+
+  QuestionCountEnum:
+    description: >-
+      Number range of questions in the instrument, from the DR2 NUM_*
+      taxonomy. Single-select; no write-in exists for this field.
+    permissible_values:
+      NUM_1:
+        meaning: DR2:NUM_1
+        description: Instrument contains 1 to 25 questions (DR2 NUM_1).
+        title: 1-25
+      NUM_26:
+        meaning: DR2:NUM_26
+        description: Instrument contains 26 to 50 questions (DR2 NUM_26).
+        title: 26-50
+      NUM_51:
+        meaning: DR2:NUM_51
+        description: Instrument contains 51 to 74 questions (DR2 NUM_51).
+        title: 51-74
+      NUM_75:
+        meaning: DR2:NUM_75
+        description: Instrument contains 75 to 99 questions (DR2 NUM_75).
+        title: 75-99
+      NUM_GT:
+        meaning: DR2:NUM_GT
+        description: Instrument contains 100 or more questions (DR2 NUM_GT).
+        title: 100+
+      NUM_NA:
+        meaning: DR2:NUM_NA
+        description: Question count is not applicable (DR2 n/a).
+        title: N/A
+
+  ReadabilityLevelEnum:
+    description: >-
+      Flesch-Kincaid readability score range for the instrument, from the
+      DR2 FK_* taxonomy. Higher scores indicate easier readability.
+      N/A is excluded as it carries no readability information.
+    permissible_values:
+      FK_100:
+        meaning: DR2:FK_100
+        description: Flesch-Kincaid score 100.00 - 90.00, approximately 5th grade reading level (DR2 FK_100).
+        title: 100.00-90.00 (5th grade)
+      FK_90:
+        meaning: DR2:FK_90
+        description: Flesch-Kincaid score 90.0 - 80.0, approximately 6th grade reading level (DR2 FK_90).
+        title: 90.0-80.0 (6th grade)
+      FK_80:
+        meaning: DR2:FK_80
+        description: Flesch-Kincaid score 80.0 - 70.0, approximately 7th grade reading level (DR2 FK_80).
+        title: 80.0-70.0 (7th grade)
+      FK_70:
+        meaning: DR2:FK_70
+        description: Flesch-Kincaid score 70.0 - 60.0, approximately 8th to 9th grade reading level (DR2 FK_70).
+        title: 70.0-60.0 (8th to 9th grade)
+      FK_60:
+        meaning: DR2:FK_60
+        description: Flesch-Kincaid score 60.0 - 50.0, approximately 10th to 12th grade reading level (DR2 FK_60).
+        title: 60.0-50.0 (10th to 12th grade)
+      FK_50:
+        meaning: DR2:FK_50
+        description: Flesch-Kincaid score 50.0 - 30.0, approximately college reading level (DR2 FK_50).
+        title: 50.0-30.0 (College)
+      FK_30:
+        meaning: DR2:FK_30
+        description: Flesch-Kincaid score 30.0 - 10.0, approximately college graduate reading level (DR2 FK_30).
+        title: 30.0-10.0 (College graduate)
+      FK_10:
+        meaning: DR2:FK_10
+        description: Flesch-Kincaid score 10.0 - 0.0, professional reading level (DR2 FK_10).
+        title: 10.0-0.0 (Professional)
+
   AdministeredByEnum:
     permissible_values:
       medical_professional:
@@ -225,10 +884,6 @@ enums:
       trained_non_expert:
       untrained_non_expert:
       not_applicable:
-      other:
-  PopulationEnum:
-    permissible_values:
-      # Deep will put all his values in to this enum
       other:
   AdministrationModeEnum:
     permissible_values:
