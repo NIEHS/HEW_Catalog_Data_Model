@@ -55,6 +55,7 @@ classes:
       - exposure_agents
       - health_impacts
       - special_topics
+      - dr2_resource_type
     slot_usage:
       resource_type:
         range: string
@@ -240,6 +241,14 @@ slots:
     description: >-
       Special topic areas addressed by the resource (DR2 ST_* taxonomy).
       Sub-topics are collapsed into a single flat controlled list.
+  dr2_resource_type:
+    multivalued: true
+    range: DR2ResourceTypeEnum
+    description: >-
+      DR2 resource type classification(s) for the instrument (DR2 RT_* taxonomy).
+      Supplements the HEW resource_type field with the original DR2 vocabulary.
+      A resource may have multiple types simultaneously (e.g. Research Protocol
+      and Toolkit). Write-in values (RT_WI) are excluded.
   position:
     range: integer
     minimum_value: 1
@@ -650,6 +659,12 @@ enums:
         meaning: DR2:HI_IN
         description: Injury (DR2 HI_IN).
         title: Injury
+      infectious_disease:
+        meaning: DR2:HI_ID
+        description: >-
+          Infectious disease health impact (DR2 HI_ID). Legacy code present in
+          older DR2 records; not on the current webform.
+        title: Infectious Disease
       immune_or_lymphatic:
         meaning: DR2:HI_IM
         description: Immune or lymphatic impacts (DR2 HI_IM).
@@ -874,6 +889,49 @@ enums:
         meaning: DR2:FK_10
         description: Flesch-Kincaid score 10.0 - 0.0, professional reading level (DR2 FK_10).
         title: 10.0-0.0 (Professional)
+
+  DR2ResourceTypeEnum:
+    description: >-
+      DR2 resource type classifications from the RT_* taxonomy. A survey
+      instrument may carry one or more types simultaneously. Write-in
+      values (RT_WI) are excluded.
+    permissible_values:
+      consent_form:
+        meaning: DR2:RT_CON
+        description: Consent form document (DR2 RT_CON).
+        title: Consent Form
+      data_dictionary:
+        meaning: DR2:RT_DD
+        description: Data dictionary (DR2 RT_DD).
+        title: Data Dictionary
+      guideline:
+        meaning: DR2:RT_GU
+        description: Guideline document (DR2 RT_GU).
+        title: Guideline
+      instructional_manual:
+        meaning: DR2:RT_IM
+        description: Instructional manual (DR2 RT_IM).
+        title: Instructional Manual
+      research_protocol:
+        meaning: DR2:RT_RP
+        description: Research protocol (DR2 RT_RP).
+        title: Research Protocol
+      sample_collection_form:
+        meaning: DR2:RT_CF
+        description: Sample collection form (DR2 RT_CF).
+        title: Sample Collection Form
+      survey_questionnaire:
+        meaning: DR2:RT_QU
+        description: Survey or questionnaire instrument (DR2 RT_QU).
+        title: Survey/Questionnaire
+      toolkit:
+        meaning: DR2:RT_TK
+        description: Toolkit (DR2 RT_TK).
+        title: Toolkit
+      video:
+        meaning: DR2:RT_VID
+        description: Video resource (DR2 RT_VID).
+        title: Video
 
   AdministeredByEnum:
     description: >-
