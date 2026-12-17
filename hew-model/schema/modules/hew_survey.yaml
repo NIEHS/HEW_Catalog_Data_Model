@@ -30,7 +30,6 @@ classes:
       - version
       - survey_constructs
       - survey_questions
-      - target_population
       - general_or_targeted
       - targeted_age
       - targeted_sex_or_gender
@@ -113,7 +112,6 @@ classes:
       or more survey instruments.
     slots:
       - survey_instruments
-      - population
       - geographic_locations
       - geographic_features
     slot_usage:
@@ -954,7 +952,7 @@ enums:
         meaning: DR2:ADM_RP
         description: Researcher or professional interviewer (DR2 ADM_RP).
         title: Researcher or Professional Interviewer
-      self:
+      self_administered:
         meaning: DR2:ADM_SL
         description: Self-administered (DR2 ADM_SL).
         title: Self

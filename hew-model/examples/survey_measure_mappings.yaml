@@ -32,10 +32,9 @@ survey_questions:
       - code: "0"
         label: "No"
     construct: HEWCONSTRUCT:asthma-symptoms
-target_population: HEWPOP:adult-community-sample
 exposure_agents:
-  - ECTO:0000147
+  - chemical_agent
 health_impacts:
-  - HP:0002099
-administration_mode: web
+  - respiratory
+administration_mode: online_or_mobile_app
 language: en
