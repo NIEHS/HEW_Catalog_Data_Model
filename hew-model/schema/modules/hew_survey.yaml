@@ -59,25 +59,6 @@ classes:
       resource_type:
         range: string
         equals_string: survey_instrument
-    rules:
-      - preconditions:
-          slot_conditions:
-            general_or_targeted:
-              equals_expression: "true"
-        postconditions:
-          slot_conditions:
-            targeted_age:
-              equals_expression: "null"
-            targeted_sex_or_gender:
-              equals_expression: "null"
-            targeted_special_population:
-              equals_expression: "null"
-            targeted_occupation:
-              equals_expression: "null"
-        description: >-
-          When the survey targets a general population (general_or_targeted is true),
-          the targeted_* slots must not be populated.
-
   SurveyConstruct:
     mixins:
       - ConceptMappingMixin
