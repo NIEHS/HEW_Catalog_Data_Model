@@ -51,6 +51,11 @@
       "@id": "administration_mode"
     },
     "administration_time": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "administration_time"
     },
     "administrative_level": {
@@ -313,6 +318,14 @@
     "doi": {
       "@id": "doi"
     },
+    "dr2_resource_type": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "dr2_resource_type"
+    },
     "ease_of_use": {
       "@context": {
         "text": "skos:notation",
@@ -353,6 +366,11 @@
       "@id": "environmental_variables"
     },
     "event_types": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "event_types"
     },
     "evidence_text": {
@@ -366,7 +384,11 @@
       "@id": "example_units"
     },
     "exposure_agents": {
-      "@type": "@id",
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "exposure_agents"
     },
     "exposure_annotations": {
@@ -433,6 +455,10 @@
       "@type": "@id",
       "@id": "funding_sources_details"
     },
+    "general_or_targeted": {
+      "@type": "xsd:boolean",
+      "@id": "general_or_targeted"
+    },
     "generated_by": {
       "@type": "@id",
       "@id": "prov:wasGeneratedBy"
@@ -495,7 +521,11 @@
       "@id": "health_impact_annotations"
     },
     "health_impacts": {
-      "@type": "@id",
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "health_impacts"
     },
     "id": "@id",
@@ -720,10 +750,6 @@
     "pmid": {
       "@id": "pmid"
     },
-    "population": {
-      "@type": "@id",
-      "@id": "population"
-    },
     "population_or_cohort": {
       "@type": "@id",
       "@id": "population_or_cohort"
@@ -731,10 +757,6 @@
     "population_or_cohort_details": {
       "@type": "@id",
       "@id": "population_or_cohort_details"
-    },
-    "population_tags": {
-      "@type": "@id",
-      "@id": "population_tags"
     },
     "position": {
       "@type": "xsd:integer",
@@ -799,10 +821,19 @@
       "@id": "quantitative_spatial_resolution"
     },
     "question_count": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "question_count"
     },
     "readability_level": {
-      "@type": "xsd:float",
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "readability_level"
     },
     "reference_id": {
@@ -846,7 +877,11 @@
       "@id": "schema:codeRepository"
     },
     "research_program": {
-      "@type": "@id",
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "research_program"
     },
     "research_program_details": {
@@ -1043,7 +1078,11 @@
       "@id": "special_topic_annotations"
     },
     "special_topics": {
-      "@type": "@id",
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
       "@id": "special_topics"
     },
     "specified_text": {
@@ -1115,9 +1154,37 @@
       "@type": "@id",
       "@id": "survey_questions"
     },
-    "target_population": {
-      "@type": "@id",
-      "@id": "target_population"
+    "targeted_age": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "targeted_age"
+    },
+    "targeted_occupation": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "targeted_occupation"
+    },
+    "targeted_sex_or_gender": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "targeted_sex_or_gender"
+    },
+    "targeted_special_population": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "targeted_special_population"
     },
     "temporal_alignment": {
       "@context": {
@@ -1335,9 +1402,6 @@
     "Person": {
       "@id": "schema:Person"
     },
-    "Population": {
-      "@id": "Population"
-    },
     "ProcessingMethod": {
       "@id": "ProcessingMethod"
     },
@@ -1439,6 +1503,7 @@
     "snomed": "http://snomed.info/id/",
     "sf": "http://www.opengis.net/ont/sf#",
     "epsg": "http://www.opengis.net/def/crs/EPSG/0/",
-    "geonames": "https://www.geonames.org/ontology#"
+    "geonames": "https://www.geonames.org/ontology#",
+    "DR2": "https://portal.niehs.nih.gov/dr2/code/"
   }
 }

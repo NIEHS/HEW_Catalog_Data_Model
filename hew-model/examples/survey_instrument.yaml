@@ -26,16 +26,15 @@ survey_questions:
     construct: HEWCONSTRUCT:heat-symptoms
     response_variables:
       - HEWVAR:heat-symptom
-target_population: HEWPOP:adult-community-sample
 geographic_locations:
   - united_states
 geographic_features:
   - urban
 event_types:
-  - Heat waves
+  - extreme_weather_related_event
 exposure_agents:
-  - ECTO:0000147
+  - chemical_agent
 health_impacts:
-  - MONDO:0005010
-administration_mode: web
+  - mental_health_or_well_being
+administration_mode: online_or_mobile_app
 language: en

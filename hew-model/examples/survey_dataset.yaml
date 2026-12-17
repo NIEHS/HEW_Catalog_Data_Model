@@ -4,15 +4,6 @@ resource_type: survey_dataset
 access_rights: controlled_access
 survey_instruments:
   - HEWRES:heat-health-survey
-population: HEWPOP:adult-community-sample
-data_dictionary:
-  id: HEWDD:heat-health-survey
-  title: Survey response data dictionary
-  variables:
-    - id: HEWVAR:heat-symptom
-      name: heat_symptom_reported
-      title: Heat-related symptoms in the last seven days
-      data_type: integer
 distributions:
   - id: HEWRES:heat-health-survey-data-csv
     title: Survey responses (CSV)
