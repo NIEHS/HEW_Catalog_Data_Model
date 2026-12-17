@@ -6940,14 +6940,6 @@
         "SurveyInstrument": {
             "additionalProperties": false,
             "description": "A questionnaire, interview guide, assessment instrument, scale, or protocol used to collect HEW-relevant survey data.",
-            "if": {
-                "properties": {
-                    "general_or_targeted": {}
-                },
-                "required": [
-                    "general_or_targeted"
-                ]
-            },
             "properties": {
                 "access_rights": {
                     "anyOf": [
@@ -7543,32 +7535,6 @@
                 "id",
                 "resource_type"
             ],
-            "then": {
-                "properties": {
-                    "targeted_age": {
-                        "items": {},
-                        "type": "array"
-                    },
-                    "targeted_occupation": {
-                        "items": {},
-                        "type": "array"
-                    },
-                    "targeted_sex_or_gender": {
-                        "items": {},
-                        "type": "array"
-                    },
-                    "targeted_special_population": {
-                        "items": {},
-                        "type": "array"
-                    }
-                },
-                "required": [
-                    "targeted_age",
-                    "targeted_sex_or_gender",
-                    "targeted_special_population",
-                    "targeted_occupation"
-                ]
-            },
             "title": "SurveyInstrument",
             "type": "object"
         },
