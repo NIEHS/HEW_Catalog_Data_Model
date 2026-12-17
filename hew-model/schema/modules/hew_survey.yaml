@@ -149,6 +149,7 @@ slots:
       general_or_targeted is false (targeted survey). Collapses all DR2
       POP_WK_* sub-options into a single controlled list.
   administered_by:
+    multivalued: true
     description: "Type of person expected to administer or complete the instrument."
     range: AdministeredByEnum
   administration_mode:
