@@ -100,10 +100,11 @@ class TestAmadeusAlignment(unittest.TestCase):
         self.assertTrue(coverage_slots.issubset(schema.class_slots("DatasetResource")))
         self.assertTrue(coverage_slots.issubset(schema.class_slots("GeospatialResource")))
 
-    def test_survey_event_types_are_free_text(self):
+    def test_survey_event_types_use_controlled_values(self):
         schema = SchemaView(str(SCHEMA_DIR / "hew.yaml"))
         self.assertEqual(
-            schema.induced_slot("event_types", "SurveyInstrument").range, "string"
+            schema.induced_slot("event_types", "SurveyInstrument").range,
+            "EventTypeEnum",
         )
 
     def test_projected_grid_and_asset_intervals(self):

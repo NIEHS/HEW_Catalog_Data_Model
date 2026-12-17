@@ -315,7 +315,7 @@ SurveyInstrument
                          response_options   -> ResponseOption (code, label)
                          construct          -> SurveyConstruct
                          response_variables -> Variable
-  target_population -> Population
+  target_population -> population identifier (HEWPOP CURIE)
   population_tags   -> controlled population concepts
   source_organization -> Organization
   distributions     -> Distribution
@@ -328,7 +328,7 @@ SurveyInstrument
 
 SurveyDataset (a DatasetResource)
   survey_instruments -> SurveyInstrument
-  population         -> Population
+  population         -> population identifier (HEWPOP CURIE)
   data_dictionary    -> DataDictionary -> Variable
 ```
 

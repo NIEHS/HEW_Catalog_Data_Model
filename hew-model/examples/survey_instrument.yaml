@@ -31,10 +31,10 @@ geographic_locations:
 geographic_features:
   - urban
 event_types:
-  - extreme_weather_related_event
+  - Heat waves
 exposure_agents:
-  - chemical_agent
+  - ECTO:0000147
 health_impacts:
-  - mental_health_or_well_being
-administration_mode: online_or_mobile_app
+  - MONDO:0005010
+administration_mode: web
 language: en
